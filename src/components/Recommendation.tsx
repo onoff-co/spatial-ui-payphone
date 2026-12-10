@@ -115,8 +115,7 @@ export function Recommend({ selection, variants }: { selection: ProductSelection
       }) : []
   return <section className="container inner-page recommendation">
     <div className="page-intro">
-      <div><h1 id="page-title" tabIndex={-1}>내게 맞는 기기 찾기</h1>
-        <p>PC, 노트북, 태블릿 중에서 모델·해상도·기능·사양을 조합해 찾을 수 있습니다.</p></div>
+      <div><h1 id="page-title" tabIndex={-1}>내게 맞는 기기 찾기</h1></div>
       <a className="button button-outline" href="/search">전체 상품 검색</a>
     </div>
     <form className="criteria-form" onSubmit={(event) => { event.preventDefault(); apply(draft) }}>

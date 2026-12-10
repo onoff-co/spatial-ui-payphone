@@ -7,7 +7,7 @@
 .container { width: auto; margin-inline: var(--page-inset); }
 .section-intro { gap: .8rem 2rem; }
 :is(.section-intro,.page-intro) p { max-width: var(--readable); }
-.inner-page { padding-block: clamp(2.25rem,4.7vw,5rem) clamp(3.5rem,7vw,7rem); }
+.inner-page { padding-block: clamp(1.5rem,2.8vw,2.7rem) clamp(3.5rem,7vw,7rem); }
 .site-header { z-index: 4; }
 .header-inner {
   min-height: 4.55rem;

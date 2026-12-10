@@ -97,7 +97,6 @@ export function Compare({ selected, onToggle }: { selected: readonly ProductId[]
   return <section className="container inner-page comparison-page">
     <div className="page-intro"><div>
       <h1 id="page-title" tabIndex={-1}>제품 비교</h1>
-      <p>기기를 2~4개 선택하면 화면 크기와 무게 등 주요 사양을 나란히 볼 수 있습니다.</p>
     </div></div>
     <fieldset className="options comparison-options">
       <legend>비교할 기기</legend>

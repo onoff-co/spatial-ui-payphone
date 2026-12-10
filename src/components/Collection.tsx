@@ -12,12 +12,6 @@ import { CriteriaFields, updateDevice } from './Recommendation'
 
 const devices = categories.filter(({ id }) => id !== 'all')
 const featured = ['forge-tower','form-16','slate-12'].map((id) => products.find((product) => product.id === id)!)
-const intro: Record<Device, string> = {
-  desktop: '타워형과 미니 PC를 고르고, 그래픽·메모리·외부 화면 출력을 비교해 보세요.',
-  laptop: '화면이 넓은 작업용 모델과 휴대하기 가벼운 모델을 비교해 보세요.',
-  tablet: '필기와 시안 검토, 이동 중 독서에 맞는 화면 크기를 찾아보세요.',
-}
-
 export function HomeCollection() {
   return <section className="container home-collection" aria-labelledby="collection-title">
     <div className="section-intro home-section-head">
@@ -81,7 +75,7 @@ export function Collection({ category, selection, variants }: { category: Device
   }
   return <section className="container inner-page collection-page">
     <div className="page-intro">
-      <div><h1 id="page-title" tabIndex={-1}>{categoryLabel(category)}</h1><p>{intro[category]}</p></div>
+      <div><h1 id="page-title" tabIndex={-1}>{categoryLabel(category)}</h1></div>
       <nav className="gallery-nav" aria-label="제품 카테고리">
         {devices.map(({ id, label }) => <a key={id} href={categoryPath(id as Device)} aria-current={category === id ? 'page' : undefined}>{label}</a>)}
       </nav>

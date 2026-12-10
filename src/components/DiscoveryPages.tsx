@@ -98,7 +98,7 @@ export function Search({ selection, recent, onSearch }: { selection: ProductSele
     rewrite(normalized, category, purpose)
   }
   return <section className="container inner-page search-page">
-    <div className="page-intro"><div><h1 id="page-title" tabIndex={-1}>제품 검색</h1><p>모델명 또는 사양으로 검색할 수 있습니다.</p></div><a className="button button-outline" href="/recommend">조건 맞춤 추천</a></div>
+    <div className="page-intro"><div><h1 id="page-title" tabIndex={-1}>제품 검색</h1></div><a className="button button-outline" href="/recommend">조건 맞춤 추천</a></div>
     <form className="search-form" onSubmit={run} role="search">
       <label htmlFor="product-query">검색어</label>
       <div><input type="search" id="product-query" value={term} list={listId} maxLength={80} onChange={(event) => setTerm(event.target.value)} />

@@ -80,12 +80,12 @@
 }
 
 .inner-page > .page-intro {
-  padding-bottom: clamp(1.25rem, 2.5vw, 2rem);
-  margin-bottom: clamp(1.5rem, 3vw, 2.75rem);
+  padding-bottom: clamp(.85rem, 1.5vw, 1.25rem);
+  margin-bottom: clamp(1.1rem, 2vw, 1.8rem);
   border-bottom: 1px solid var(--line);
 }
 .inner-page > .page-intro > div { min-width: 0; }
-.inner-page > .page-intro h1 { max-width: 16ch; }
+.inner-page > .page-intro h1 { max-width: 16ch; font-size: clamp(1.7rem, 2.6vw, 2.5rem); letter-spacing: -.05em; }
 .inner-page > .page-intro p { max-width: 58ch; }
 .inner-page > .page-intro .gallery-nav { flex-wrap: wrap; justify-content: flex-end; }
 
