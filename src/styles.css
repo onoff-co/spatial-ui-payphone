@@ -21,9 +21,11 @@
 }
 
 *, *::before, *::after { box-sizing: border-box; }
+body { caret-color: transparent; }
 body, h1, h2, h3, p, figure, fieldset, dd { margin: 0; }
 img { display: block; max-width: 100%; }
 button, input, select { font: inherit; }
+input, textarea, [contenteditable="true"] { caret-color: auto; }
 a { color: inherit; }
 button { color: inherit; cursor: pointer; }
 button:disabled { cursor: default; }
