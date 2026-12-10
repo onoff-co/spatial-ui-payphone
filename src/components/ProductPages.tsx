@@ -5,6 +5,7 @@ import { categoryPath, productPath } from '../spatial'
 import { featureLabels } from '../recommend'
 import { ProductView } from './ProductView'
 import { productDetails } from '../productDetails'
+import { ProductImage } from './ProductImage'
 
 export function Detail({ product, selected, saved, onCompare, onSave, onBackToRoom }: {
   product: Product
@@ -88,12 +89,14 @@ export function Compare({ selected, onToggle }: { selected: readonly ProductId[]
           onChange={() => onToggle(product.id)} /> {product.name}
       </label>)}</div>
     </fieldset>
-    <label className="compare-check"><input type="checkbox" checked={differences} onChange={(event) => setDifferences(event.target.checked)} />차이점만 보기</label>
+    <label className="compare-check"><input type="checkbox" checked={differences} disabled={items.length < 2} onChange={(event) => setDifferences(event.target.checked)} />차이점만 보기</label>
     {items.length < 2 ? <p className="empty-state" role="status">비교할 제품을 {2 - items.length}개 더 선택하세요.</p>
       : <div className="table-scroll" tabIndex={0} role="region" aria-label="제품 비교 표">
         <table>
           <caption className="visually-hidden">선택 제품의 유형과 주요 사양</caption>
-          <thead><tr><th scope="col">항목</th>{items.map((product) => <th scope="col" key={product.id}><a href={productPath(product.id)} lang="en">{product.name}</a></th>)}</tr></thead>
+          <thead><tr><th scope="col">항목</th>{items.map((product) => <th scope="col" key={product.id}>
+            <a className="compare-product-link" href={productPath(product.id)}><ProductImage product={product} /><span lang="en">{product.name}</span></a>
+          </th>)}</tr></thead>
           <tbody>
             {(!differences || new Set(items.map((product) => product.category)).size > 1) && <tr><th scope="row">유형</th>{items.map((product) => <td key={product.id}>{categoryLabel(product.category)}</td>)}</tr>}
             <tr><th scope="row">추천 용도</th>{items.map((product) => <td key={product.id}>{product.use}</td>)}</tr>

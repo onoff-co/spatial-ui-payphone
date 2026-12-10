@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import mark from "../assets/mark.svg";
 import type { Route } from "../spatial";
+import { products } from "../catalog";
 
 export function Brand() {
   return (
@@ -29,6 +30,10 @@ function active(route: Route, href: string) {
         route.category
       ] === href
     );
+  if (route.kind === "product") {
+    const category = products.find(({ id }) => id === route.id)?.category;
+    return category ? { laptop: "/laptops", tablet: "/tablets", desktop: "/pcs" }[category] === href : false;
+  }
   return href === "/" + route.kind;
 }
 
@@ -86,7 +91,7 @@ export function Header({ route }: { route: Route }) {
             </svg>
             <span>검색</span>
           </a>
-          <a href="/wishlist" className="wishlist-nav utility-desktop">
+          <a href="/wishlist" className="wishlist-nav utility-desktop" aria-current={route.kind === "wishlist" ? "page" : undefined}>
             관심 상품
           </a>
           <a href="/login" className="auth-link utility-desktop" aria-current={route.kind === "login" ? "page" : undefined}>로그인</a>
@@ -145,7 +150,7 @@ export function Header({ route }: { route: Route }) {
                 {label}
               </a>
             ))}
-            <a href="/wishlist" onClick={() => setOpen(false)}>
+            <a href="/wishlist" aria-current={route.kind === "wishlist" ? "page" : undefined} onClick={() => setOpen(false)}>
               관심 상품
             </a>
             <a href="/login" aria-current={route.kind === "login" ? "page" : undefined} onClick={() => setOpen(false)}>로그인</a>

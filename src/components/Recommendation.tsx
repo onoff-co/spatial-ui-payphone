@@ -3,6 +3,7 @@ import { categories, products } from '../catalog'
 import { defaultCriteria, encodeCriteria, featureLabels, graphicsTypes, operatingSystems, panelTypes, processorTiers, purposes, rankProducts, readCriteria, resolutions, storageLabel } from '../recommend'
 import type { Criteria, FilterKey } from '../recommend'
 import type { Variant } from '../demoCommerce'
+import { appPath } from '../spatial'
 import { ProductGrid } from './DiscoveryPages'
 import type { ProductSelection } from './DiscoveryPages'
 import './recommendation.css'
@@ -102,7 +103,7 @@ export function Recommend({ selection, variants }: { selection: ProductSelection
     setDraft(criteria)
     setApplied(criteria)
     const params = encodeCriteria(criteria)
-    history.replaceState(history.state, '', '/recommend' + (params.size ? '?' + params : ''))
+    history.replaceState(history.state, '', appPath('/recommend' + (params.size ? '?' + params : '')))
   }
   const removal = applied
     ? (Object.keys(defaultCriteria) as FilterKey[])
@@ -123,7 +124,7 @@ export function Recommend({ selection, variants }: { selection: ProductSelection
       <div className="criteria-actions">
         <button type="submit" className="button">선택한 조건으로 추천</button>
         <button type="button" className="text-link" onClick={() => {
-          setDraft(defaultCriteria); setApplied(null); history.replaceState(history.state, '', '/recommend')
+          setDraft(defaultCriteria); setApplied(null); history.replaceState(history.state, '', appPath('/recommend'))
         }}>조건 초기화</button>
       </div>
     </form>

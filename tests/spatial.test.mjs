@@ -1,6 +1,11 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { parseRoute, filterByUse, startOrder, readOrders, cancelOrder, readProfile, readComparison } from '../src/spatial.ts'
+import { parseRoute, filterByUse, startOrder, readOrders, cancelOrder, readProfile, readComparison, resolveAppPath } from '../src/spatial.ts'
+
+test('filter URLs retain the GitHub Pages base path', () => {
+  assert.equal(resolveAppPath('/search?q=Form', '/spatial-ui-payphone/'), '/spatial-ui-payphone/search?q=Form')
+  assert.equal(resolveAppPath('/laptops', '/'), '/laptops')
+})
 
 test('each page has a stable link and bad paths are not silently rerouted', () => {
   assert.deepEqual(parseRoute(''), { kind: 'home' })

@@ -257,7 +257,7 @@ export function Showroom({ featuredId, home = false, onEnter, ref, purpose, onPu
           </select>
         </div>
         <div className="exhibit-product" aria-live="polite"><div className="scene-model"><span className="exhibit-name" lang="en">{featured.name}</span>
-          <span className="scene-model-meta">{featured.specs.memory} · {category === 'desktop' ? featured.specs.output : featured.specs.display}</span></div><a href={productPath(featured.id)}>사양 보기<span className="visually-hidden"> {featured.name}</span></a></div>
+          <span className="scene-model-meta">{featured.specs.memory} · {category === 'desktop' ? featured.specs.output : featured.specs.display}</span></div><a href={productPath(featured.id)}>제품 상세보기<span className="visually-hidden"> {featured.name}</span></a></div>
       </div> :
       <div className="container room-dock">
         <div className="room-item" aria-live="polite" aria-atomic="true">
@@ -274,7 +274,7 @@ export function Showroom({ featuredId, home = false, onEnter, ref, purpose, onPu
           </button>
         </div>
         <div className="room-actions">
-          <a className="button" data-room-detail href={productPath(featured.id)}>사양 보기<span className="visually-hidden"> {featured.name}</span></a>
+          <a className="button" data-room-detail href={productPath(featured.id)}>제품 상세보기<span className="visually-hidden"> {featured.name}</span></a>
           <a className="text-link" href={categoryPath(category) + '?view=list'}>{categoryLabel(category)} 목록</a>
         </div>
       </div>}

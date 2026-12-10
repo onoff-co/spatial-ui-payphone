@@ -245,7 +245,7 @@ export function App() {
           featuredId={route.kind === "showroom" ? roomVisit?.model ?? products.find(({ id }) => id === roomParams.get("model"))?.id
             ?? products.find(({ category }) => category === roomParams.get("device"))?.id ?? featuredDevice : featuredDevice}
           home={route.kind === 'home'} restore={roomVisit} onEnter={(id) => navigate('/showroom?model=' + id)} purpose={workPurpose} onPurpose={setWorkPurpose} />
-        <HomeCollection /><PurposeDiscovery purpose={workPurpose} onPurpose={setWorkPurpose} /><HomeIntelligence />
+        {route.kind === 'home' && <><HomeCollection /><PurposeDiscovery purpose={workPurpose} onPurpose={setWorkPurpose} /><HomeIntelligence /></>}
       </>
       case 'catalog': return <Collection key={route.category} category={route.category} selection={selection} variants={variants} />
       case 'product': return <Detail key={route.id} product={products.find((item) => item.id === route.id)!} selected={selected} saved={saved}

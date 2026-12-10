@@ -11,6 +11,8 @@ export type Route =
 
 export const categoryPath = (category: Device) => ({ laptop: '/laptops', tablet: '/tablets', desktop: '/pcs' })[category]
 export const productPath = (id: ProductId) => '/products/' + id
+export const resolveAppPath = (path: string, base: string) => base.replace(/\/$/, '') + path
+export const appPath = (path: string) => resolveAppPath(path, import.meta.env?.BASE_URL ?? '/')
 
 export function parseRoute(hash: string): Route {
   const path = hash.replace(/^#/, '').split('?')[0].replace(/\/+$/, '')

@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { categories, categoryLabel, filterProducts, maxComparison, products } from '../catalog'
 import { mockCatalog } from '../discovery'
 import { encodeCriteria, matchesCriteria, readCriteria } from '../recommend'
-import { categoryPath } from '../spatial'
+import { appPath, categoryPath } from '../spatial'
 import type { Device } from '../spatial'
 import type { Variant } from '../demoCommerce'
 import { ProductImage } from './ProductImage'
@@ -62,7 +62,7 @@ export function Collection({ category, selection, variants }: { category: Device
   ].filter(Boolean)
 
   function setParams(next: URLSearchParams) {
-    history.replaceState(history.state, '', categoryPath(category) + (next.size ? '?' + next : ''))
+    history.replaceState(history.state, '', appPath(categoryPath(category) + (next.size ? '?' + next : '')))
     setFilters(next)
   }
   function apply(param?: string, value?: string) {

@@ -4,7 +4,7 @@ import type { FormEvent } from 'react'
 import { categories, maxComparison, products } from '../catalog'
 import type { Category, Product, ProductId } from '../catalog'
 import { mockCatalog, purposes } from '../discovery'
-import { productPath } from '../spatial'
+import { appPath, productPath } from '../spatial'
 import { ProductImage } from './ProductImage'
 
 export interface ProductSelection {
@@ -55,7 +55,7 @@ export function PurposeDiscovery({ purpose, onPurpose }: { purpose:string; onPur
       <h2 id="purpose-title">어떤 작업에<br />쓰시나요?</h2>
       <p>용도를 선택하면 첫 화면의 전시 제품과 추천이 함께 바뀝니다.</p>
       <div className="work-choices" role="group" aria-label="사용 목적">{purposes.map(({id,label})=>
-        <button type="button" key={id} aria-pressed={id===purpose} onClick={()=>onPurpose(id)}>{label}</button>)}</div>
+        <button type="button" key={id} aria-pressed={id===active.id} onClick={()=>onPurpose(id)}>{label}</button>)}</div>
       <a href={`/recommend?purpose=${active.id}`} className="button button-outline">선택한 용도로 추천 받기</a>
     </div>
     <div className="work-gallery-results" aria-live="polite">
@@ -86,7 +86,7 @@ export function Search({ selection, recent, onSearch }: { selection: ProductSele
     if (q) params.set('q', q)
     if (group !== 'all') params.set('category', group)
     if (purposeId) params.set('purpose', purposeId)
-    history.replaceState(history.state, '', '/search' + (params.size ? '?' + params : ''))
+    history.replaceState(history.state, '', appPath('/search' + (params.size ? '?' + params : '')))
   }
   function run(event?: FormEvent, text = term) {
     event?.preventDefault()
@@ -98,7 +98,7 @@ export function Search({ selection, recent, onSearch }: { selection: ProductSele
     rewrite(normalized, category, purpose)
   }
   return <section className="container inner-page search-page">
-    <div className="page-intro"><div><h1 id="page-title" tabIndex={-1}>상품 검색</h1><p>브랜드, 모델명 또는 사양으로 검색할 수 있습니다.</p></div><a className="button button-outline" href="/recommend">조건 맞춤 추천</a></div>
+    <div className="page-intro"><div><h1 id="page-title" tabIndex={-1}>제품 검색</h1><p>모델명 또는 사양으로 검색할 수 있습니다.</p></div><a className="button button-outline" href="/recommend">조건 맞춤 추천</a></div>
     <form className="search-form" onSubmit={run} role="search">
       <label htmlFor="product-query">검색어</label>
       <div><input type="search" id="product-query" value={term} list={listId} maxLength={80} onChange={(event) => setTerm(event.target.value)} />
@@ -156,7 +156,7 @@ export function HomeIntelligence() {
         <div><dt>저장 공간</dt><dd>{product.specs.storage}</dd></div><div><dt>무게</dt><dd>{product.specs.weight}</dd></div>
       </dl>
     </div>
-    <a className="text-link" href={productPath(product.id)}>기기 상세 보기</a>
+    <a className="text-link" href={productPath(product.id)}>제품 상세보기</a>
   </section>
 }
 
