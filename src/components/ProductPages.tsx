@@ -111,7 +111,7 @@ export function Compare({ selected, onToggle, variants }: { selected: readonly P
   const [differences, setDifferences] = useState(false)
   const items = selected.flatMap((id) => products.find((product) => product.id === id) ?? [])
   const prices = items.map((product)=>demoStartingPrice(variants,product.id))
-  return <section className="container inner-page">
+  return <section className="container inner-page comparison-page">
     <div className="page-intro"><div>
       <h1 id="page-title" tabIndex={-1}>제품 비교</h1>
       <p>기기를 2~4개 선택하면 화면 크기와 무게 등 예시 사양을 나란히 볼 수 있습니다.</p>

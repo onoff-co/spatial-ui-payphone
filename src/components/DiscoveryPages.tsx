@@ -97,7 +97,7 @@ export function Search({ selection, recent, onSearch }: { selection: ProductSele
     if (normalized) onSearch(normalized)
     rewrite(normalized, category, purpose)
   }
-  return <section className="container inner-page">
+  return <section className="container inner-page search-page">
     <div className="page-intro"><div><h1 id="page-title" tabIndex={-1}>상품 검색</h1><p>브랜드, 모델명 또는 사양으로 검색할 수 있습니다.</p></div><a className="button button-outline" href="/recommend">조건 맞춤 추천</a></div>
     <form className="search-form" onSubmit={run} role="search">
       <label htmlFor="product-query">검색어</label>
@@ -132,7 +132,7 @@ export function Search({ selection, recent, onSearch }: { selection: ProductSele
 }
 
 export function Wishlist({ selection }: { selection: ProductSelection }) {
-  return <section className="container inner-page">
+  return <section className="container inner-page wishlist-page">
     <div className="page-intro"><div><h1 id="page-title" tabIndex={-1}>관심 상품</h1><p>이 브라우저에서 저장한 데모 제품입니다.</p></div></div>
     {selection.saved.length ? <ProductGrid items={products.filter(({ id }) => selection.saved.includes(id))} selection={selection} list />
       : <div className="empty-state"><p>저장한 제품이 없습니다.</p><a href="/search" className="button button-outline">상품 탐색</a></div>}

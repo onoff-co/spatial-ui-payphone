@@ -37,7 +37,7 @@ export function LocalCheckout({ items, demo, onOrder }: {
   const quote = demo.state ? quoteDemo(items,demo.state.variants,delivery || 'delivery',activeCoupon) : null
   function showProblem(text: string, field?: HTMLElement | null) { setProblem(text); field?.focus() }
 
-  return <section className="container inner-page">
+  return <section className="container inner-page checkout-page">
     <div className="page-intro"><div><h1 id="page-title" tabIndex={-1}>주문 및 결제</h1>
       <p>기존 PG나 주소 검색에 연결되지 않는 체험 화면입니다. 실제 청구·배송은 없습니다.</p></div></div>
     {!items.length ? <div className="empty-state"><p>장바구니에 제품을 담아 주세요.</p><a className="button button-outline" href="/cart">장바구니 보기</a></div>
@@ -114,7 +114,7 @@ export function LocalCheckout({ items, demo, onOrder }: {
 }
 
 export function LocalComplete({ order }: { order: LocalOrder }) {
-  return <section className="container inner-page">
+  return <section className="container inner-page completion-page">
     <h1 id="page-title" tabIndex={-1}>데모 주문을 기록했습니다.</h1>
     <div className="flow-summary completion-data">
       <p>주문 번호 <strong>{order.id}</strong></p>

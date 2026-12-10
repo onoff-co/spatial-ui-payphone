@@ -17,7 +17,7 @@ export function Cart({ items, variants, onQuantity }: {
   active.forEach((item)=>query.append('line',cartLineKey(item)))
   const selectedQuote = quoteDemo(active,variants,'delivery','')
   const allQuote = quoteDemo(items,variants,'delivery','')
-  return <section className="container inner-page">
+  return <section className="container inner-page cart-page">
     <div className="page-intro"><div><h1 id="page-title" tabIndex={-1}>장바구니</h1>
       <p>표시 금액과 재고는 모두 시뮬레이션 값입니다. 실제 판매가가 아닙니다.</p></div></div>
     {!items.length ? <div className="empty-state"><p>아직 담은 제품이 없습니다.</p><a className="button button-outline" href="/recommend">맞춤 추천 보기</a></div>

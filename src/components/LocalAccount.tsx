@@ -12,7 +12,7 @@ const date = new Intl.DateTimeFormat('ko-KR',{dateStyle:'medium',timeStyle:'shor
 export function LocalLogin({ register, demo }: { register: boolean; demo: DemoController }) {
   const [notice,setNotice] = useState('')
   const [busy,setBusy] = useState(false)
-  return <section className="container inner-page">
+  return <section className="container inner-page account-entry-page">
     <div className="page-intro"><div><h1 id="page-title" tabIndex={-1}>{register?'회원가입 데모':'로그인 데모'}</h1>
       <p>이 브라우저의 로컬 데모 프로필을 켭니다. 이메일과 실제 비밀번호는 사용하지 않습니다.</p></div></div>
     <div className="empty-state">
@@ -101,7 +101,7 @@ export function LocalAccount({ demo, legacy, onLegacyCancel, section }: {
     <div className="page-intro"><div><h1 id="page-title" tabIndex={-1}>{title}</h1>
       <p>이 브라우저 세션의 데모 자료입니다. 외부로 주문·문의·평가가 전송되지 않습니다.</p></div></div>
     <nav className="sub-nav" aria-label="마이페이지 메뉴">
-      <a href="/account/profile">프로필</a><a href="/account/orders">주문 내역</a><a href="/account/addresses">배송지</a><a href="/wishlist">관심 상품</a><a href="/login">로그인 데모</a>
+      <a href="/account" aria-current={!section ? 'page' : undefined}>마이페이지</a><a href="/account/profile" aria-current={section === '/account/profile' ? 'page' : undefined}>프로필</a><a href="/account/orders" aria-current={section === '/account/orders' ? 'page' : undefined}>주문 내역</a><a href="/account/addresses" aria-current={section === '/account/addresses' ? 'page' : undefined}>배송지</a><a href="/wishlist">관심 상품</a><a href="/login">로그인 데모</a>
     </nav>
     {(!section || section === '/account/profile' || section === '/account/addresses') && state && <section className="profile-panel">
       <h2>프로필 및 배송지 설정</h2>
@@ -143,7 +143,7 @@ export function LocalInquiry({ demo }: { demo: DemoController }) {
   const selectedOrder=params.get('order') ?? ''
   const [notice,setNotice]=useState('')
   const [busy,setBusy]=useState(false)
-  return <section className="container inner-page">
+  return <section className="container inner-page inquiry-page">
     <div className="page-intro"><div><h1 id="page-title" tabIndex={-1}>문의 데모</h1><p>고른 예시 문의를 로컬에 기록합니다. 실제 메시지나 개인정보를 전송하지 않습니다.</p></div></div>
     <form className="local-fields" onSubmit={async(event)=>{
       event.preventDefault();setBusy(true)

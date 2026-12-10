@@ -9,7 +9,7 @@ type Address = (typeof demoAddresses)[number]
 export const readAddress = (raw: string | null): Address => demoAddresses.find((value) => raw === value) ?? demoAddresses[0]
 
 export function OrderComplete({ order }: { order?: Order }) {
-  return <section className="container inner-page">
+  return <section className="container inner-page completion-page">
     <h1 id="page-title" tabIndex={-1}>{order ? '데모 주문을 기록했습니다.' : '표시할 데모 주문이 없습니다.'}</h1>
     <div className="empty-state order-success">
       {order && <p>주문 번호 <strong>{order.id}</strong> · {order.status === 'cancelled' ? '취소됨' : '결제 없음'}</p>}
@@ -53,7 +53,7 @@ export function Information({ section, address, onAddress }: {
     '/account/addresses': '배송지 관리', '/support': '고객지원', '/support/faq': '자주 묻는 질문', '/support/inquiry': '문의 데모',
     '/terms': '이용 안내', '/privacy': '데이터 보관 안내', '/shipping-returns': '배송 및 교환·반품 안내',
   } as Record<string, string>)[section] ?? '고객지원'
-  return <section className="container inner-page">
+  return <section className="container inner-page information-page">
     <div className="page-intro"><div><h1 id="page-title" tabIndex={-1}>{label}</h1><p>PAYPHONE 쇼룸은 실제 거래를 처리하지 않는 데모입니다.</p></div></div>
     {(section === '/support' || section === '/support/faq') && <div className="support-list">
       {faq.map(({ q, a }) => <details key={q}><summary>{q}</summary><p>{a}</p></details>)}
