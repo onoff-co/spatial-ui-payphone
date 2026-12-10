@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import type { Product } from '../catalog'
 import { featureLabels } from '../recommend'
-import { ProductImage } from './ProductImage'
+import { ProductImage, productGalleryImages } from './ProductImage'
 
 type Controls = { pose(yaw:number, zoom:number):void; dispose():void }
 
@@ -12,6 +12,8 @@ export function ProductView({ product }: { product: Product }) {
   const [zoom,setZoom] = useState(1)
   const [yaw,setYaw] = useState(.43)
   const [ports,setPorts] = useState(false)
+  const [photo,setPhoto] = useState<0 | 1>(0)
+  const gallery = productGalleryImages(product)
   const frame=useRef<HTMLDivElement>(null)
   const controls=useRef<Controls|null>(null)
   const drag=useRef<{x:number; yaw:number}|null>(null)
@@ -32,7 +34,7 @@ export function ProductView({ product }: { product: Product }) {
   useEffect(()=>{ if (ready) controls.current?.pose(yaw,zoom) },[yaw,zoom,ready])
   return <div className="detail-media">
     <div className="product-art detail-art inspect-stage" data-product={product.id} data-visual>
-      {(!show || !ready) && <ProductImage product={product} priority />}
+      {(!show || !ready) && <ProductImage product={product} variant={photo === 0 ? 'primary' : 'secondary'} priority={photo === 0} />}
       {show && <div ref={frame} className="inspect-canvas" aria-hidden="true" onPointerDown={(event)=>{
         if (!ready) return
         drag.current={x:event.clientX,yaw};event.currentTarget.setPointerCapture(event.pointerId)
@@ -40,6 +42,14 @@ export function ProductView({ product }: { product: Product }) {
         if (drag.current) setYaw(drag.current.yaw+(event.clientX-drag.current.x)*.014)
       }} onPointerUp={()=>{drag.current=null}} onPointerCancel={()=>{drag.current=null}} />}
     </div>
+    <div className="product-gallery" role="group" aria-label={`${product.name} 제품 이미지 선택`}>
+      {gallery.map((image, index) => <button key={image.label} type="button" aria-label={`${image.label} 보기`}
+        aria-pressed={!show && photo === index} onClick={() => { setShow(false); setPhoto(index as 0 | 1) }}>
+        <img src={image.src} alt="" loading="lazy" width="120" height="90" />
+        <span>{image.label}</span>
+      </button>)}
+    </div>
+    <p className="gallery-caption">콘셉트 이미지 · 실제 제품 사진이 아닙니다.</p>
     <div className="flow-actions">
       <button className="text-link" type="button" aria-pressed={show} onClick={()=>setShow(!show)}>3D 모델</button>
       {show && ready && <>

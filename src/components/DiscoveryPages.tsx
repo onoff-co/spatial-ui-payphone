@@ -29,7 +29,7 @@ export function ProductGrid({ items, selection, list = false, reasons }: { items
           <p>{product.description}</p>
           {reasons?.[product.id] && <p className="match-reasons">조건 일치 · {reasons[product.id]?.join(" · ")}</p>}
           <div className="product-actions">
-            <a className="text-link" href={productPath(product.id)}>사양 보기<span className="visually-hidden"> {product.name}</span></a>
+            <a className="text-link" href={productPath(product.id)}>제품 상세보기<span className="visually-hidden"> {product.name}</span></a>
             {reasons && <a className="text-link" href={`/showroom?model=${product.id}`}>쇼룸에서 보기<span className="visually-hidden"> {product.name}</span></a>}
             <label className="compare-check">
               <input type="checkbox" checked={checked} disabled={!checked && selection.selected.length >= maxComparison}
@@ -64,7 +64,7 @@ export function PurposeDiscovery({ purpose, onPurpose }: { purpose:string; onPur
           aria-label={featured.name+' 제품 상세'}><ProductImage product={featured} /></a>
         <div className="work-feature-copy">
           <p>{active.label} 추천</p><h3><a href={productPath(featured.id)} lang="en">{featured.name}</a></h3>
-          <p>{featured.description}</p><a className="text-link" href={productPath(featured.id)}>사양 보기</a>
+          <p>{featured.description}</p><a className="text-link" href={productPath(featured.id)}>제품 상세보기</a>
         </div>
       </article>}
       {items.length > 1 && <ul className="work-other-products">{items.slice(1).map((product)=>

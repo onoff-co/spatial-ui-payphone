@@ -22,6 +22,30 @@
 .auth-delete { display: flex; align-items: center; flex-wrap: wrap; gap: .5rem 1rem; }
 .auth-delete p { flex-basis: 100%; }
 
+.product-editorial .detail-art img { object-fit: contain; }
+.product-gallery { display: flex; gap: .65rem; margin-top: .7rem; }
+.product-gallery button {
+  display: grid; gap: .35rem; width: 6.4rem; padding: .35rem;
+  border: 1px solid var(--line); background: var(--surface); color: var(--text);
+  font-size: .76rem; text-align: left;
+}
+.product-gallery button[aria-pressed="true"] { border-color: var(--paper); }
+.product-gallery img { width: 100%; aspect-ratio: 4 / 3; object-fit: contain; }
+.gallery-caption { margin-top: .55rem; color: var(--muted); font-size: .75rem; }
+.product-detail-story {
+  display: grid; grid-template-columns: minmax(12rem, .55fr) minmax(0, 1fr);
+  gap: clamp(1.2rem, 4vw, 5rem); margin-top: clamp(2.5rem, 5vw, 5rem);
+  padding-block: clamp(1.5rem, 3vw, 2.5rem); border-top: 1px solid var(--line);
+}
+.product-detail-story h2 { font-size: clamp(1.8rem, 3vw, 3.2rem); line-height: 1.15; letter-spacing: -.04em; }
+.product-detail-story-heading p { margin-top: .7rem; color: var(--muted); }
+.product-detail-story-content { display: grid; gap: 1.6rem; }
+.product-detail-story-content h3 { margin-bottom: .45rem; font-size: 1.12rem; }
+.product-detail-story-content p { max-width: 62ch; color: var(--muted); line-height: 1.75; word-break: keep-all; }
+@media (max-width: 48rem) {
+  .product-detail-story { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
+}
+
 .inner-page > .page-intro {
   padding-bottom: clamp(1.25rem, 2.5vw, 2rem);
   margin-bottom: clamp(1.5rem, 3vw, 2.75rem);

@@ -6,7 +6,7 @@
 
 - `/`, `/showroom` — 공간형 전시와 제품 탐색
 - `/pcs`, `/laptops`, `/tablets` — 유형별 제품 목록과 필터
-- `/products/:slug` — 제품 이미지, 구성, 사양
+- `/products/:slug` — 제품별 이미지 전환, 상세 설명, 구성과 사양
 - `/search`, `/recommend` — 검색과 조건별 추천
 - `/wishlist`, `/compare` — 관심 상품과 사양 비교
 - `/login`, `/register` — 이 브라우저에서만 유지되는 계정 흐름
@@ -27,3 +27,5 @@ npm.cmd run build
 GitHub Pages는 `main` 푸시 시 `.github/workflows/pages.yml`에서 빌드하고 배포합니다. 공개 주소는 <https://onoff-co.github.io/spatial-ui-payphone/>입니다.
 
 React, Vite, TypeScript, Vanilla CSS를 사용합니다. 공간 장면은 Three.js와 GSAP으로 구성하며, 3D를 사용할 수 없는 환경에서는 제품 이미지를 표시합니다.
+
+제품 상세의 보조 이미지는 기존 콘셉트 이미지와 기존 대표 이미지를 참고해 생성한 콘셉트 컷을 사용합니다. 실물 사진이나 제조사 제공 자료가 아닙니다.

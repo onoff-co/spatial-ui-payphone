@@ -4,6 +4,7 @@ import type { Product, ProductId } from '../catalog'
 import { categoryPath, productPath } from '../spatial'
 import { featureLabels } from '../recommend'
 import { ProductView } from './ProductView'
+import { productDetails } from '../productDetails'
 
 export function Detail({ product, selected, saved, onCompare, onSave, onBackToRoom }: {
   product: Product
@@ -23,6 +24,7 @@ export function Detail({ product, selected, saved, onCompare, onSave, onBackToRo
       <div className="product-edition">
         <h1 id="page-title" tabIndex={-1} lang="en">{product.name}</h1>
         <p>{product.description}</p>
+        <a className="text-link" href="#product-details">제품 상세보기</a>
         <dl aria-label="제품 분류">
           <div><dt>기기</dt><dd>{categoryLabel(product.category)}</dd></div>
           <div><dt>마감</dt><dd>{product.finish}</dd></div>
@@ -44,6 +46,17 @@ export function Detail({ product, selected, saved, onCompare, onSave, onBackToRo
         </div>
       </div>
     </div>
+    <section className="product-detail-story" id="product-details" aria-labelledby="product-details-title">
+      <div className="product-detail-story-heading">
+        <h2 id="product-details-title">제품 상세보기</h2>
+        <p>{product.name}의 주요 구성과 활용을 살펴보세요.</p>
+      </div>
+      <div className="product-detail-story-content">
+        {productDetails[product.id].map(({ title, text }) => <div key={title}>
+          <h3>{title}</h3><p>{text}</p>
+        </div>)}
+      </div>
+    </section>
     <section className="detail-specification" aria-labelledby="product-specification">
       <h2 id="product-specification">제품 사양</h2>
         <dl className="spec-list">
