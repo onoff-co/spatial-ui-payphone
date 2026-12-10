@@ -1,4 +1,4 @@
-import { demoStartingPrice, seedVariants, won } from './demoCommerce.ts'
+import { demoStartingPrice, seedVariants } from './demoCommerce.ts'
 import type { Variant } from './demoCommerce.ts'
 import { categories, products } from './catalog.ts'
 import type { Category, Feature, Product, ProductId, Resolution } from './catalog.ts'
@@ -109,11 +109,9 @@ export function matchesCriteria(product: Product, criteria: Criteria, variants: 
     && criteria.features.every((feature) => hardware.features.includes(feature))
 }
 
-export function explainMatches(product: Product, criteria: Criteria, variants: readonly Variant[] = seedVariants()) {
+export function explainMatches(product: Product, criteria: Criteria) {
   const { hardware } = product
-  const price = criteria.budget ? demoStartingPrice(variants,product.id) : null
   const notes = [
-    price !== null ? "예시 단가 " + won(price) : "",
     criteria.model ? '선택한 모델' : '',
     criteria.purpose ? (purposes.find(({ id }) => id === criteria.purpose)?.label ?? '') + ' 용도' : '',
     criteria.resolution ? (criteria.signal === 'output' || !hardware.screen ? '외부 출력 ' : '내장 화면 ') + resolutionLabel(criteria.resolution) : '',
@@ -130,7 +128,7 @@ export function explainMatches(product: Product, criteria: Criteria, variants: r
 
 export function rankProducts(criteria: Criteria, variants: readonly Variant[] = seedVariants()) {
   return products.filter((product) => matchesCriteria(product, criteria, variants)).map((product, position) => ({
-    product, reasons: explainMatches(product, criteria, variants),
+    product, reasons: explainMatches(product, criteria),
     order: criteria.purpose && product.hardware.purposes[0] === criteria.purpose ? position - products.length : position,
   })).sort((a,b) => a.order - b.order)
 }

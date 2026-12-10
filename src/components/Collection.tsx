@@ -4,7 +4,6 @@ import { mockCatalog } from '../discovery'
 import { encodeCriteria, matchesCriteria, readCriteria } from '../recommend'
 import { categoryPath } from '../spatial'
 import type { Device } from '../spatial'
-import { demoStartingPrice } from '../demoCommerce'
 import type { Variant } from '../demoCommerce'
 import { ProductImage } from './ProductImage'
 import { ProductGrid } from './DiscoveryPages'
@@ -40,14 +39,18 @@ export function HomeCollection() {
   </section>
 }
 export function Collection({ category, selection, variants }: { category: Device; selection: ProductSelection; variants: readonly Variant[] }) {
-  const [filters, setFilters] = useState(() => new URLSearchParams(location.search))
-  const constraints = updateDevice(readCriteria(filters), category)
+  const [filters, setFilters] = useState(() => {
+    const params = new URLSearchParams(location.search)
+    if (params.get('sort') === 'price') params.delete('sort')
+    params.delete('budget')
+    return params
+  })
+  const constraints = { ...updateDevice(readCriteria(filters), category), budget: '' }
   const use = filters.get('use') ?? ''
   const list = filters.get('view') === 'list'
   const term = filters.get('q') ?? ''
   const items = [...mockCatalog.search({ category, term, sort: filters.get('sort') ?? '' })
     .filter((product) => (!use || product.use === use) && matchesCriteria(product, constraints, variants))]
-  if (filters.get("sort") === "price") items.sort((a,b)=>(demoStartingPrice(variants,a.id) ?? Infinity) - (demoStartingPrice(variants,b.id) ?? Infinity))
   const hardFilters = encodeCriteria(constraints)
   hardFilters.delete('device')
   if (category === 'desktop') hardFilters.delete('signal')
@@ -84,7 +87,7 @@ export function Collection({ category, selection, variants }: { category: Device
         <option value="">전체</option>{filterProducts(category).map((product) => <option key={product.id}>{product.use}</option>)}
       </select></div>
       <div className="toolbar-field"><label htmlFor="sort-filter">정렬</label><select id="sort-filter" value={filters.get('sort') ?? ''} onChange={(e) => apply('sort', e.target.value)}>
-        <option value="">기본</option><option value="light">가벼운 순</option><option value="price">예시 가격 낮은 순</option>{category !== 'desktop' && <option value="display">화면 큰 순</option>}
+        <option value="">기본</option><option value="light">가벼운 순</option>{category !== 'desktop' && <option value="display">화면 큰 순</option>}
       </select></div>
       <button className="text-link" type="button" onClick={() => apply()}>필터 초기화</button>
     </div>

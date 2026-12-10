@@ -2,7 +2,6 @@ import { useId, useState } from 'react'
 import { categories, products } from '../catalog'
 import { defaultCriteria, encodeCriteria, featureLabels, graphicsTypes, operatingSystems, panelTypes, processorTiers, purposes, rankProducts, readCriteria, resolutions, storageLabel } from '../recommend'
 import type { Criteria, FilterKey } from '../recommend'
-import { won } from '../demoCommerce'
 import type { Variant } from '../demoCommerce'
 import { ProductGrid } from './DiscoveryPages'
 import type { ProductSelection } from './DiscoveryPages'
@@ -72,7 +71,6 @@ export function CriteriaFields({ criteria, onChange, deviceFixed = false }: {
         {select('graphics','그래픽', graphicsTypes)}
         {select('processor','프로세서', processorTiers)}
         {select('os','운영체제 계열', operatingSystems)}
-        {select('budget','최대 데모 예산',[600000,1000000,1500000,2200000].map((value)=>({id:String(value),label:won(value)+' 이하'})))}
       </div>
     </fieldset>
     <fieldset className="criteria-group">
@@ -92,11 +90,11 @@ export function CriteriaFields({ criteria, onChange, deviceFixed = false }: {
 const labelFor: Record<FilterKey, string> = {
   device:'기기 유형', model:'모델', purpose:'사용 목적', resolution:'해상도', signal:'화면 기준', screen:'화면 크기',
   refresh:'최소 주사율', panel:'패널', memory:'최소 메모리', storage:'최소 저장 공간', processor:'프로세서',
-  graphics:'그래픽', os:'운영체제', budget:'최대 데모 예산', features:'필수 기능',
+  graphics:'그래픽', os:'운영체제', budget:'예산', features:'필수 기능',
 }
 
 export function Recommend({ selection, variants }: { selection: ProductSelection; variants: readonly Variant[] }) {
-  const [draft, setDraft] = useState(() => readCriteria(new URLSearchParams(location.search)))
+  const [draft, setDraft] = useState(() => ({ ...readCriteria(new URLSearchParams(location.search)), budget: '' }))
   const [applied, setApplied] = useState<Criteria | null>(() => location.search ? draft : null)
   const results = applied ? rankProducts(applied,variants) : []
   const reasonMap = Object.fromEntries(results.map(({ product, reasons }) => [product.id, reasons]))
@@ -131,7 +129,7 @@ export function Recommend({ selection, variants }: { selection: ProductSelection
     </form>
     <section className="recommend-results" aria-labelledby="recommend-results-title">
       <h2 id="recommend-results-title">추천 결과</h2>
-      <p role="status">{applied ? `조건에 맞는 데모 제품 ${results.length}개` : '원하는 조건을 선택하면 근거와 함께 제품을 보여드립니다.'}</p>
+      <p role="status">{applied ? `조건에 맞는 제품 ${results.length}개` : '원하는 조건을 선택하면 근거와 함께 제품을 보여드립니다.'}</p>
       {applied && results.length > 0 && <ProductGrid list items={results.map(({ product }) => product)} selection={selection} reasons={reasonMap} />}
       {applied && results.length === 0 && <div className="empty-state">
         <p>선택한 조건을 모두 만족하는 제품이 없습니다.</p>

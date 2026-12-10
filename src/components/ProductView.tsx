@@ -41,7 +41,7 @@ export function ProductView({ product }: { product: Product }) {
       }} onPointerUp={()=>{drag.current=null}} onPointerCancel={()=>{drag.current=null}} />}
     </div>
     <div className="flow-actions">
-      <button className="text-link" type="button" aria-pressed={show} onClick={()=>setShow(!show)}>가상 3D 모델</button>
+      <button className="text-link" type="button" aria-pressed={show} onClick={()=>setShow(!show)}>3D 모델</button>
       {show && ready && <>
         <button className="text-link" type="button" onClick={()=>setYaw((current)=>current-.39)}>왼쪽 회전</button>
         <button className="text-link" type="button" onClick={()=>setYaw((current)=>current+.39)}>오른쪽 회전</button>
@@ -52,7 +52,7 @@ export function ProductView({ product }: { product: Product }) {
       <button className="text-link" type="button" aria-expanded={ports} onClick={()=>setPorts(!ports)}>연결 기능 보기</button>
     </div>
     {show && <p className="helper">{blocked?'이 환경에서는 대체 이미지를 표시합니다.':ready?'드래그하거나 회전 버튼으로 볼 수 있습니다. 실물 치수나 포트 위치를 나타내지 않는 가상 모델입니다.':'가상 모델 불러오는 중'}</p>}
-    {ports && <p className="helper">예시 연결·확장 정보 · {product.hardware.features.map((feature)=>featureLabels[feature]).join(' · ') || '정보 없음'}</p>}
+    {ports && <p className="helper">연결·확장 정보 · {product.hardware.features.map((feature)=>featureLabels[feature]).join(' · ') || '정보 없음'}</p>}
   </div>
 }
 

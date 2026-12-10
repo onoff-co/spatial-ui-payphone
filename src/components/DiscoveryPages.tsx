@@ -15,7 +15,7 @@ export interface ProductSelection {
 }
 
 export function ProductGrid({ items, selection, list = false, reasons }: { items: readonly Product[]; selection: ProductSelection; list?: boolean; reasons?: Partial<Record<ProductId, readonly string[]>> }) {
-  if (!items.length) return <p className="empty-state">조건에 맞는 데모 제품이 없습니다.</p>
+  if (!items.length) return <p className="empty-state">조건에 맞는 제품이 없습니다.</p>
   return <div className={list ? 'catalog-grid catalog-list' : 'catalog-grid'}>
     {items.map((product) => {
       const checked = selection.selected.includes(product.id)
@@ -133,7 +133,7 @@ export function Search({ selection, recent, onSearch }: { selection: ProductSele
 
 export function Wishlist({ selection }: { selection: ProductSelection }) {
   return <section className="container inner-page wishlist-page">
-    <div className="page-intro"><div><h1 id="page-title" tabIndex={-1}>관심 상품</h1><p>이 브라우저에서 저장한 데모 제품입니다.</p></div></div>
+    <div className="page-intro"><div><h1 id="page-title" tabIndex={-1}>관심 상품</h1><p>이 브라우저에서 저장한 제품입니다.</p></div></div>
     {selection.saved.length ? <ProductGrid items={products.filter(({ id }) => selection.saved.includes(id))} selection={selection} list />
       : <div className="empty-state"><p>저장한 제품이 없습니다.</p><a href="/search" className="button button-outline">상품 탐색</a></div>}
   </section>
@@ -144,7 +144,7 @@ export function HomeIntelligence() {
   const [id, setId] = useState<ProductId>('form-16')
   const product = mockCatalog.get(id)!
   return <section className="container intelligence" aria-labelledby="spec-title">
-    <div className="section-intro"><h2 id="spec-title">한눈에 보는 핵심 사양</h2><p>제품을 선택해 예시 사양을 살펴보세요.</p></div>
+    <div className="section-intro"><h2 id="spec-title">한눈에 보는 핵심 사양</h2><p>제품을 선택해 사양을 살펴보세요.</p></div>
     <div className="intelligence-grid">
       <div className="toolbar-field"><label htmlFor="spec-picker">기기 선택</label>
         <select id="spec-picker" value={id} onChange={(event) => setId(event.target.value as ProductId)}>
