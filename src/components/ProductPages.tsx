@@ -94,35 +94,44 @@ export function Detail({ product, selected, saved, cartItems, onCompare, onSave,
 export function Compare({ selected, onToggle }: { selected: readonly ProductId[]; onToggle: (id: ProductId) => void }) {
   const [differences, setDifferences] = useState(false)
   const items = selected.flatMap((id) => products.find((product) => product.id === id) ?? [])
+  const rows = [
+    { label: '유형', values: items.map((product) => categoryLabel(product.category)) },
+    { label: '추천 용도', values: items.map((product) => product.use) },
+    ...specFields.map(({ key, label }) => ({ label, values: items.map((product) => product.specs[key]) })),
+  ].filter(({ values }) => !differences || new Set(values).size > 1)
   return <section className="container inner-page comparison-page">
     <div className="page-intro"><div>
       <h1 id="page-title" tabIndex={-1}>제품 비교</h1>
     </div></div>
-    <fieldset className="options comparison-options">
-      <legend>비교할 기기</legend>
-      <div>{products.map((product) => <label key={product.id}>
+    <fieldset className="comparison-picker">
+      <legend>비교할 제품 선택</legend>
+      <p role="status">{selected.length}/{maxComparison}개 선택 · 2개 이상 선택하면 사양을 비교할 수 있습니다.</p>
+      <div className="comparison-products">{products.map((product) => <label className="comparison-product" key={product.id}>
+        <span className="comparison-product-art" aria-hidden="true"><ProductImage product={product} /></span>
+        <span className="comparison-product-info"><span>{categoryLabel(product.category)}</span><strong lang="en">{product.name}</strong></span>
         <input type="checkbox" checked={selected.includes(product.id)} disabled={selected.length >= maxComparison && !selected.includes(product.id)}
-          onChange={() => onToggle(product.id)} /> {product.name}
+          onChange={() => onToggle(product.id)} />
       </label>)}</div>
     </fieldset>
-    <label className="compare-check"><input type="checkbox" checked={differences} disabled={items.length < 2} onChange={(event) => setDifferences(event.target.checked)} />차이점만 보기</label>
-    {items.length < 2 ? <p className="empty-state" role="status">비교할 제품을 {2 - items.length}개 더 선택하세요.</p>
-      : <div className="table-scroll" tabIndex={0} role="region" aria-label="제품 비교 표">
+    {items.length >= 2 && <section className="comparison-results" aria-labelledby="comparison-results-title">
+      <div className="comparison-results-heading"><h2 id="comparison-results-title">사양 비교</h2>
+        <label className="compare-check"><input type="checkbox" checked={differences} onChange={(event) => setDifferences(event.target.checked)} />차이점만 보기</label>
+      </div>
+      <div className="table-scroll" tabIndex={0} role="region" aria-label="제품 비교 표">
         <table>
           <caption className="visually-hidden">선택 제품의 유형과 주요 사양</caption>
           <thead><tr><th scope="col">항목</th>{items.map((product) => <th scope="col" key={product.id}>
             <a className="compare-product-link" href={productPath(product.id)}><ProductImage product={product} /><span lang="en">{product.name}</span></a>
           </th>)}</tr></thead>
           <tbody>
-            {(!differences || new Set(items.map((product) => product.category)).size > 1) && <tr><th scope="row">유형</th>{items.map((product) => <td key={product.id}>{categoryLabel(product.category)}</td>)}</tr>}
-            <tr><th scope="row">추천 용도</th>{items.map((product) => <td key={product.id}>{product.use}</td>)}</tr>
-            {specFields.filter(({ key }) => !differences || new Set(items.map((product) => product.specs[key])).size > 1).map(({ key, label }) => <tr key={key}>
+            {rows.map(({ label, values }) => <tr key={label}>
               <th scope="row">{label}</th>
-              {items.map((product) => <td key={product.id}>{product.specs[key]}</td>)}
+              {items.map((product, index) => <td key={product.id}>{values[index]}</td>)}
             </tr>)}
           </tbody>
         </table>
-      </div>}
+      </div>
+    </section>}
   </section>
 }
 
