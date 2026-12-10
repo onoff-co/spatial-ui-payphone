@@ -38,6 +38,35 @@
 .shop-results .product-actions { justify-content: start; gap: 0 1.25rem; }
 .shop-results .compare-link { align-self: center; }
 
+/* Collection browsing keeps controls beside merchandise on wide screens. */
+.collection-page .shop-shelf { grid-template-columns: minmax(12rem,15rem) minmax(0,1fr); gap: clamp(1.5rem,3vw,3.5rem); align-items: start; }
+.collection-filters { border-top: 1px solid var(--line); padding-top: 1.15rem; }
+.collection-filters > summary { display: none; }
+.collection-filters .collection-toolbar { grid-template-columns: minmax(0,1fr); gap: 1.05rem; }
+.collection-filters .collection-toolbar .text-link { justify-self: start; }
+.collection-filters .catalog-advanced { margin-top: 1.4rem; padding-top: .8rem; }
+.collection-filters .catalog-advanced .criteria-fields { grid-template-columns: minmax(0,1fr); }
+.collection-page .shop-results .catalog-controls { margin-bottom: 1.45rem; }
+.collection-page .shop-results .catalog-grid:not(.catalog-list) { gap: 2.2rem clamp(1rem,2vw,2rem); }
+.collection-page .shop-results .catalog-grid:not(.catalog-list) .product-art[data-product] { aspect-ratio: 5 / 4; }
+.collection-page .shop-results .product-body { padding-top: .72rem; }
+.collection-page .shop-results .product-body h2 { font: 500 clamp(1.45rem,2vw,2rem)/1.12 var(--serif); }
+.collection-discovery-links { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; border-top: 1px solid var(--line); margin-top: clamp(2rem,4vw,4rem); padding-top: 1rem; }
+
+@media (max-width: 60rem) {
+  .collection-page .shop-shelf { grid-template-columns: minmax(0,1fr); gap: 1rem; }
+  .collection-filters { border-block: 1px solid var(--line); padding: 0; }
+  .collection-filters > summary { display: flex; align-items: center; justify-content: space-between; min-height: 3.5rem; cursor: pointer; font-weight: 650; }
+  .collection-filters > summary span { margin-left: 1rem; color: var(--muted); font-size: .78rem; font-weight: 400; }
+  .collection-filters[open] { padding-bottom: 1.2rem; }
+  .collection-filters .collection-toolbar { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .collection-filters .catalog-advanced .criteria-fields { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
+@media (max-width: 35rem) {
+  .collection-page .shop-results .catalog-grid:not(.catalog-list) .product-art[data-product] { aspect-ratio: 5 / 4; }
+  .collection-page .shop-results .product-body h2 { font-size: 1.65rem; }
+}
+
 :is(.flow-layout,.account-layout) > * { min-width: 0; }
 .flow-layout { grid-template-columns: minmax(0,1fr) clamp(19rem,27vw,31rem); gap: clamp(1.45rem,4.5vw,6rem); }
 .flow-layout .flow-summary { position: sticky; top: 1rem; }
