@@ -72,7 +72,7 @@ export function Header({ route, cartCount, signedIn }: { route: Route; cartCount
             </a>
           ))}
         </nav>
-        <nav className="account-nav" aria-label="검색, 장바구니, 관심 상품 및 계정">
+        <nav className="account-nav" aria-label={signedIn ? "검색, 장바구니, 관심 상품 및 계정" : "검색 및 계정"}>
           <a
             href="/search"
             className="header-search"
@@ -92,12 +92,14 @@ export function Header({ route, cartCount, signedIn }: { route: Route; cartCount
             </svg>
             <span>검색</span>
           </a>
-          <a href="/cart" className="bag utility-desktop" aria-current={route.kind === "cart" ? "page" : undefined}>
-            장바구니 <span className="bag-count">{cartCount}</span>
-          </a>
-          <a href="/wishlist" className="wishlist-nav utility-desktop" aria-current={route.kind === "wishlist" ? "page" : undefined}>
-            관심 상품
-          </a>
+          {signedIn && <>
+            <a href="/cart" className="bag utility-desktop" aria-current={route.kind === "cart" ? "page" : undefined}>
+              장바구니 <span className="bag-count">{cartCount}</span>
+            </a>
+            <a href="/wishlist" className="wishlist-nav utility-desktop" aria-current={route.kind === "wishlist" ? "page" : undefined}>
+              관심 상품
+            </a>
+          </>}
           {signedIn ? <a href="/login" className="auth-link utility-desktop" aria-current={route.kind === "login" ? "page" : undefined}>내 계정</a> : <>
             <a href="/login" className="auth-link utility-desktop" aria-current={route.kind === "login" ? "page" : undefined}>로그인</a>
             <a href="/register" className="auth-action utility-desktop" aria-current={route.kind === "register" ? "page" : undefined}>회원가입</a>
@@ -156,10 +158,12 @@ export function Header({ route, cartCount, signedIn }: { route: Route; cartCount
                 {label}
               </a>
             ))}
-            <a href="/cart" aria-current={route.kind === "cart" ? "page" : undefined} onClick={() => setOpen(false)}>장바구니 · {cartCount}개</a>
-            <a href="/wishlist" aria-current={route.kind === "wishlist" ? "page" : undefined} onClick={() => setOpen(false)}>
-              관심 상품
-            </a>
+            {signedIn && <>
+              <a href="/cart" aria-current={route.kind === "cart" ? "page" : undefined} onClick={() => setOpen(false)}>장바구니 · {cartCount}개</a>
+              <a href="/wishlist" aria-current={route.kind === "wishlist" ? "page" : undefined} onClick={() => setOpen(false)}>
+                관심 상품
+              </a>
+            </>}
             {signedIn ? <a href="/login" aria-current={route.kind === "login" ? "page" : undefined} onClick={() => setOpen(false)}>내 계정</a> : <>
               <a href="/login" aria-current={route.kind === "login" ? "page" : undefined} onClick={() => setOpen(false)}>로그인</a>
               <a href="/register" aria-current={route.kind === "register" ? "page" : undefined} onClick={() => setOpen(false)}>회원가입</a>

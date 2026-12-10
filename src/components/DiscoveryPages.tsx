@@ -10,6 +10,7 @@ import { ProductImage } from './ProductImage'
 export interface ProductSelection {
   selected: readonly ProductId[]
   saved: readonly ProductId[]
+  signedIn: boolean
   onCompare: (id: ProductId) => void
   onSave: (id: ProductId) => void
 }
@@ -36,9 +37,9 @@ export function ProductGrid({ items, selection, list = false, reasons }: { items
                 onChange={() => selection.onCompare(product.id)} />
               <span className="visually-hidden">{product.name} </span>비교
             </label>
-            <button type="button" className="text-link save-toggle" aria-pressed={saved} onClick={() => selection.onSave(product.id)}>
+            {selection.signedIn && <button type="button" className="text-link save-toggle" aria-pressed={saved} onClick={() => selection.onSave(product.id)}>
               관심 상품<span className="visually-hidden"> {product.name}</span>
-            </button>
+            </button>}
           </div>
         </div>
       </article>

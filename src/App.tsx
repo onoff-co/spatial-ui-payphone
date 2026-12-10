@@ -52,6 +52,13 @@ function useStored<T>(key: string, read: (value: string | null) => T, serialize:
 const identity = <T extends string>(value: T) => value
 const readFeatured = (raw: string | null) => products.find(({ id }) => id === raw)?.id ?? 'form-16'
 
+function SignInRequired() {
+  return <section className="container inner-page">
+    <div className="page-intro"><h1 id="page-title" tabIndex={-1}>로그인이 필요합니다</h1></div>
+    <a className="button" href="/login">로그인하기</a>
+  </section>
+}
+
 export function App() {
   const path = useSyncExternalStore(subscribeToRoute, addressPath)
   useLayoutEffect(() => {
@@ -203,9 +210,13 @@ export function App() {
   }, [path])
 
   const toggle = (id: ProductId) => setSelected((items) => toggleComparison(items, id))
-  const save = (id: ProductId) => setSaved((items) => items.includes(id) ? items.filter((value) => value !== id) : [...items, id])
-  const changeCart = (id: ProductId, option: string, delta: number) => setCartItems((items) => updateCart(items, id, option, delta))
-  const selection = { selected, saved, onCompare: toggle, onSave: save }
+  const save = (id: ProductId) => {
+    if (signedIn) setSaved((items) => items.includes(id) ? items.filter((value) => value !== id) : [...items, id])
+  }
+  const changeCart = (id: ProductId, option: string, delta: number) => {
+    if (signedIn) setCartItems((items) => updateCart(items, id, option, delta))
+  }
+  const selection = { selected, saved, signedIn, onCompare: toggle, onSave: save }
 
   function onNavigate(event: MouseEvent<HTMLElement>) {
     if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.altKey || event.shiftKey || !(event.target instanceof Element)) return
@@ -254,15 +265,15 @@ export function App() {
         {route.kind === 'home' && <><HomeCollection /><PurposeDiscovery purpose={workPurpose} onPurpose={setWorkPurpose} /><HomeIntelligence /></>}
       </>
       case 'catalog': return <Collection key={route.category} category={route.category} selection={selection} variants={variants} />
-      case 'product': return <Detail key={route.id} product={products.find((item) => item.id === route.id)!} selected={selected} saved={saved}
+      case 'product': return <Detail key={route.id} product={products.find((item) => item.id === route.id)!} selected={selected} saved={saved} signedIn={signedIn}
         cartItems={cartItems} onAddToCart={(id, option) => changeCart(id, option, 1)}
         onBackToRoom={detailFromRoom ? () => history.back() : undefined} onCompare={toggle} onSave={save} />
       case 'search': return <Search selection={selection} recent={recent} onSearch={(term) => setRecent((items) => prioritize(items, term))} />
       case 'recommend': return <Recommend key={path.split('?')[0]} selection={selection} variants={variants} />
-      case 'wishlist': return <Wishlist selection={selection} />
+      case 'wishlist': return signedIn ? <Wishlist selection={selection} /> : <SignInRequired />
       case 'compare': return <Compare selected={selected} onToggle={toggle} />
       case 'community': return <CommunityPage />
-      case 'cart': return <CartPage items={cartItems} onQuantity={changeCart} />
+      case 'cart': return signedIn ? <CartPage items={cartItems} onQuantity={changeCart} /> : <SignInRequired />
       case 'login':
       case 'register': return <AuthPage key={route.kind} mode={route.kind} accountName={account?.username ?? null} signedIn={signedIn}
         onRegister={async (username, password) => {

@@ -7,11 +7,12 @@ import { ProductView } from './ProductView'
 import { productDetails } from '../productDetails'
 import { ProductImage } from './ProductImage'
 
-export function Detail({ product, selected, saved, cartItems, onCompare, onSave, onAddToCart, onBackToRoom }: {
+export function Detail({ product, selected, saved, cartItems, signedIn, onCompare, onSave, onAddToCart, onBackToRoom }: {
   product: Product
   selected: readonly ProductId[]
   saved: readonly ProductId[]
   cartItems: readonly CartItem[]
+  signedIn: boolean
   onSave: (id: ProductId) => void
   onCompare: (id: ProductId) => void
   onAddToCart: (id: ProductId, option: string) => void
@@ -44,7 +45,7 @@ export function Detail({ product, selected, saved, cartItems, onCompare, onSave,
           <p>지원 기능 · {product.hardware.features.map((feature) => featureLabels[feature]).join(' · ') || '추가 기능 정보 없음'}</p>
           <p>저장 구성 · {product.options.join(' · ')}</p>
         </div>
-        <div className="detail-cart">
+        {signedIn && <div className="detail-cart">
           <label htmlFor="detail-storage">저장 공간</label>
           <select id="detail-storage" value={option} onChange={(event) => { setOption(event.target.value); setCartNotice('') }}>
             {product.options.map((value) => <option key={value} value={value}>{value}</option>)}
@@ -55,9 +56,9 @@ export function Detail({ product, selected, saved, cartItems, onCompare, onSave,
           }}>장바구니 담기</button>
           {quantity > 0 && <a className="text-link" href="/cart">장바구니 보기 · {quantity}개</a>}
           {cartNotice && <p className="inline-status" role="status">{cartNotice}</p>}
-        </div>
+        </div>}
         <div className="flow-actions">
-          <button className="text-link save-toggle" type="button" aria-pressed={saved.includes(product.id)} onClick={() => onSave(product.id)}>관심 상품</button>
+          {signedIn && <button className="text-link save-toggle" type="button" aria-pressed={saved.includes(product.id)} onClick={() => onSave(product.id)}>관심 상품</button>}
           <label className="compare-check">
             <input type="checkbox" checked={checked} disabled={!checked && selected.length >= maxComparison} onChange={() => onCompare(product.id)} /> 비교에 담기
           </label>
