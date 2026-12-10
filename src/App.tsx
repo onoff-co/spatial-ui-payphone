@@ -24,6 +24,7 @@ import type { DeviceHandoff } from './galleryVisit'
 import { moveDeviceFrame, showDeviceFrame, waitForDeviceFrame } from './deviceHandoff'
 import { seedVariants } from './demoCommerce'
 import { HomeIntelligence, PurposeDiscovery, Search, Wishlist } from './components/DiscoveryPages'
+import { CommunityPage } from './components/CommunityPage'
 
 const routeEvents = ['hashchange', 'payphone:navigate'] as const
 const siteBase = import.meta.env.BASE_URL.replace(/\/$/, '')
@@ -260,6 +261,7 @@ export function App() {
       case 'recommend': return <Recommend key={path.split('?')[0]} selection={selection} variants={variants} />
       case 'wishlist': return <Wishlist selection={selection} />
       case 'compare': return <Compare selected={selected} onToggle={toggle} />
+      case 'community': return <CommunityPage />
       case 'cart': return <CartPage items={cartItems} onQuantity={changeCart} />
       case 'login':
       case 'register': return <AuthPage key={route.kind} mode={route.kind} accountName={account?.username ?? null} signedIn={signedIn}
@@ -290,7 +292,7 @@ export function App() {
       <div className="container footer-inner"><Brand />
         <nav className="sub-nav" aria-label="이용 및 지원">
           <button className="text-link" type="button" aria-pressed={motion==="reduced"} onClick={()=>setMotion((value)=>value==="reduced"?"system":"reduced")}>모션 줄이기</button>
-          <a href="/search">제품 검색</a><a href="/compare">제품 비교</a>
+          <a href="/search">제품 검색</a><a href="/compare">제품 비교</a><a href="/community">커뮤니티</a>
         </nav>
       </div>
     </footer>

@@ -4,7 +4,7 @@ import type { CartItem, Category, ProductId } from './catalog.ts'
 export type Device = Exclude<Category, 'all'>
 export type Route =
   | { kind: 'home' | 'compare' | 'cart' | 'checkout' | 'account' | 'not-found' }
-  | { kind: 'showroom' | 'search' | 'recommend' | 'wishlist' | 'complete' | 'login' | 'register' | 'admin' }
+  | { kind: 'showroom' | 'search' | 'recommend' | 'wishlist' | 'community' | 'complete' | 'login' | 'register' | 'admin' }
   | { kind: 'information'; section: string }
   | { kind: 'catalog'; category: Device }
   | { kind: 'product'; id: ProductId }
@@ -21,6 +21,7 @@ export function parseRoute(hash: string): Route {
   if (path === '/tablets') return { kind: 'catalog', category: 'tablet' }
   if (path === '/pcs') return { kind: 'catalog', category: 'desktop' }
   if (path === '/recommend') return { kind: 'recommend' }
+  if (path === '/community') return { kind: 'community' }
   if (path === '/compare') return { kind: 'compare' }
   if (path === '/cart') return { kind: 'cart' }
   if (path === '/checkout') return { kind: 'checkout' }

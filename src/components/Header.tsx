@@ -19,6 +19,7 @@ const navigation = [
   { href: "/tablets", label: "태블릿" },
   { href: "/recommend", label: "맞춤 추천" },
   { href: "/compare", label: "비교" },
+  { href: "/community", label: "커뮤니티" },
 ];
 
 function active(route: Route, href: string) {
