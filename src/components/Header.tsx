@@ -100,7 +100,7 @@ export function Header({ route, cartCount, signedIn }: { route: Route; cartCount
               관심 상품
             </a>
           </>}
-          {signedIn ? <a href="/login" className="auth-link utility-desktop" aria-current={route.kind === "login" ? "page" : undefined}>내 계정</a> : <>
+          {signedIn ? <a href="/account" className="auth-link utility-desktop" aria-current={route.kind === "account" ? "page" : undefined}>마이페이지</a> : <>
             <a href="/login" className="auth-link utility-desktop" aria-current={route.kind === "login" ? "page" : undefined}>로그인</a>
             <a href="/register" className="auth-action utility-desktop" aria-current={route.kind === "register" ? "page" : undefined}>회원가입</a>
           </>}
@@ -164,7 +164,7 @@ export function Header({ route, cartCount, signedIn }: { route: Route; cartCount
                 관심 상품
               </a>
             </>}
-            {signedIn ? <a href="/login" aria-current={route.kind === "login" ? "page" : undefined} onClick={() => setOpen(false)}>내 계정</a> : <>
+            {signedIn ? <a href="/account" aria-current={route.kind === "account" ? "page" : undefined} onClick={() => setOpen(false)}>마이페이지</a> : <>
               <a href="/login" aria-current={route.kind === "login" ? "page" : undefined} onClick={() => setOpen(false)}>로그인</a>
               <a href="/register" aria-current={route.kind === "register" ? "page" : undefined} onClick={() => setOpen(false)}>회원가입</a>
             </>}

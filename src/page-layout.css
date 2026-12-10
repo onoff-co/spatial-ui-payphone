@@ -56,6 +56,27 @@
 .auth-delete { display: flex; align-items: center; flex-wrap: wrap; gap: .5rem 1rem; }
 .auth-delete p { flex-basis: 100%; }
 
+.my-page { max-width: 74rem; }
+.my-page > .page-intro { align-items: center; }
+.my-page > .page-intro p { margin-top: .55rem; }
+.my-page-sections { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem clamp(1.5rem, 4vw, 3.5rem); }
+.my-page-sections > section { min-width: 0; border-top: 1px solid var(--line); padding-top: 1rem; }
+.my-page-sections > .my-orders { grid-column: 1 / -1; }
+.my-section-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; }
+.my-section-heading h2 { font-size: clamp(1.15rem, 2vw, 1.5rem); letter-spacing: -.04em; }
+.my-section-heading .text-link { flex: none; }
+.my-item-list { list-style: none; margin: .7rem 0 0; padding: 0; }
+.my-item-list li { display: flex; justify-content: space-between; gap: 1rem; padding-block: .75rem; border-bottom: 1px solid var(--line-soft); }
+.my-item-list a { text-decoration: none; font-weight: 600; }
+.my-item-list span, .my-count, .my-empty { color: var(--muted); font-size: .9rem; }
+.my-item-list span { text-align: right; }
+.my-empty { margin-top: 1rem; padding-block: 1rem; }
+.my-count { margin-top: .75rem; }
+.my-account-settings { margin-top: clamp(2.5rem, 5vw, 4rem); padding-top: 1rem; border-top: 1px solid var(--line-soft); }
+.my-account-settings > .text-link { color: var(--muted); }
+.my-delete-confirm { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1.5rem; }
+.my-delete-confirm p { flex-basis: 100%; color: var(--muted); }
+
 .detail-cart { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .6rem; margin-block: 1.25rem; padding-block: 1.1rem; border-block: 1px solid var(--line); }
 .detail-cart label, .detail-cart .text-link, .detail-cart .inline-status { grid-column: 1 / -1; }
 .detail-cart label { font-size: .85rem; font-weight: 700; }
@@ -224,6 +245,9 @@
 .admin-sections > section > :is(.record-list, .admin-variant, .local-fields) { max-width: 78rem; }
 
 @media (max-width: 48rem) {
+  .my-page-sections { grid-template-columns: minmax(0, 1fr); }
+  .my-page-sections > .my-orders { grid-column: auto; }
+  .my-item-list li { flex-wrap: wrap; }
   .recommend-layout { grid-template-columns: minmax(0,1fr); gap: 1.5rem; }
   .recommendation .criteria-form > .criteria-group:not(:first-of-type) { display: none; }
   .recommendation .criteria-form.show-advanced > .criteria-group { display: block; }

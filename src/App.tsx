@@ -25,6 +25,7 @@ import { moveDeviceFrame, showDeviceFrame, waitForDeviceFrame } from './deviceHa
 import { seedVariants } from './demoCommerce'
 import { HomeIntelligence, PurposeDiscovery, Search, Wishlist } from './components/DiscoveryPages'
 import { CommunityPage } from './components/CommunityPage'
+import { MyPage, OrderHistoryPage } from './components/MyPage'
 
 const routeEvents = ['hashchange', 'payphone:navigate'] as const
 const siteBase = import.meta.env.BASE_URL.replace(/\/$/, '')
@@ -91,6 +92,12 @@ export function App() {
   useEffect(() => {
     try { sessionStorage.setItem('payphone-browser-session-v2', String(signedIn)) } catch { /* Keep the current tab state. */ }
   }, [signedIn])
+  useEffect(() => {
+    if (signedIn && (route.kind === 'login' || route.kind === 'register')) {
+      history.replaceState(null, '', siteBase + '/account')
+      emitRoute()
+    }
+  }, [signedIn, route.kind])
   const variants = seedVariants()
   const featuredDevice = featured
   const main = useRef<HTMLElement>(null)
@@ -217,6 +224,9 @@ export function App() {
     if (signedIn) setCartItems((items) => updateCart(items, id, option, delta))
   }
   const selection = { selected, saved, signedIn, onCompare: toggle, onSave: save }
+  const myPage = () => <MyPage username={account?.username ?? ''} cartItems={cartItems} saved={saved}
+    onSignOut={() => { setSignedIn(false); navigate('/login') }}
+    onDelete={() => { setAccount(null); setSignedIn(false); navigate('/login') }} />
 
   function onNavigate(event: MouseEvent<HTMLElement>) {
     if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.altKey || event.shiftKey || !(event.target instanceof Element)) return
@@ -274,8 +284,12 @@ export function App() {
       case 'compare': return <Compare selected={selected} onToggle={toggle} />
       case 'community': return <CommunityPage />
       case 'cart': return signedIn ? <CartPage items={cartItems} onQuantity={changeCart} /> : <SignInRequired />
+      case 'account': return signedIn ? myPage() : <SignInRequired />
+      case 'information': return route.section === '/account/orders'
+        ? signedIn ? <OrderHistoryPage /> : <SignInRequired />
+        : <section className="container inner-page"><h1 id="page-title" tabIndex={-1}>페이지를 찾을 수 없습니다</h1><a className="button button-outline cart-link" href="/">쇼룸으로 돌아가기</a></section>
       case 'login':
-      case 'register': return <AuthPage key={route.kind} mode={route.kind} accountName={account?.username ?? null} signedIn={signedIn}
+      case 'register': return signedIn ? myPage() : <AuthPage key={route.kind} mode={route.kind} accountName={account?.username ?? null} signedIn={false}
         onRegister={async (username, password) => {
           if (account) return false
           const next = await createBrowserAccount(username, password)
