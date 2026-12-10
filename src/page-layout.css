@@ -102,19 +102,20 @@
 .search-page > .collection-toolbar .result-count { margin-left: auto; }
 .search-page .catalog-list, .wishlist-page .catalog-list { max-width: 78rem; }
 
-/* Recommendation puts criteria before results so users can review their choices in order. */
-.recommendation > .criteria-form {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0 clamp(1.5rem, 4vw, 4rem);
-}
-.recommendation .criteria-fields { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-.recommendation .criteria-group { margin-top: 1.2rem; }
-.recommendation > .criteria-form > .criteria-actions { grid-column: 1 / -1; }
-.recommendation > .recommend-results { min-width: 0; margin-top: clamp(2.5rem, 5vw, 4.5rem); }
-.recommend-results > h2 { font-size: clamp(1.5rem, 2.4vw, 2.2rem); line-height: 1.2; }
+/* Recommendations show merchandise beside a compact filter column. */
+.recommend-layout { display: grid; grid-template-columns: minmax(15rem,19rem) minmax(0,1fr); gap: clamp(1.5rem,3vw,3.5rem); align-items: start; }
+.recommendation .criteria-form { min-width: 0; border-top: 1px solid var(--line); border-bottom: 0; }
+.recommendation .criteria-group { margin-top: 1.1rem; }
+.recommendation .criteria-fields { grid-template-columns: minmax(0,1fr); }
+.recommendation .criteria-features { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 0 .4rem; }
+.recommendation .criteria-actions { align-items: stretch; }
+.recommendation .criteria-actions .button { width: 100%; }
+.recommendation .advanced-toggle { display: none; }
+.recommendation .recommend-results { min-width: 0; margin-top: 0; }
+.recommend-results > h2 { border-bottom: 1px solid var(--line); padding-block: .7rem 1.1rem; margin-bottom: 1.2rem; font-size: clamp(1.35rem,2vw,1.85rem); line-height: 1.2; }
 .recommendation .catalog-list { max-width: 82rem; }
-.recommendation .catalog-list .catalog-product { grid-template-columns: minmax(8rem, 14rem) minmax(0, 1fr); }
+.recommendation .catalog-list .catalog-product { grid-template-columns: minmax(8rem,14rem) minmax(0,1fr); }
+.recommendation .catalog-list .product-body h2 { font-size: clamp(1.6rem,2.3vw,2.4rem); }
 
 /* Account tasks use a stable local menu; content stays in one reading column. */
 .local-account {
@@ -180,7 +181,12 @@
 .admin-sections > section > :is(.record-list, .admin-variant, .local-fields) { max-width: 78rem; }
 
 @media (max-width: 48rem) {
-  .recommendation > .criteria-form { grid-template-columns: minmax(0, 1fr); }
+  .recommend-layout { grid-template-columns: minmax(0,1fr); gap: 1.5rem; }
+  .recommendation .criteria-form > .criteria-group:not(:first-of-type) { display: none; }
+  .recommendation .criteria-form.show-advanced > .criteria-group { display: block; }
+  .recommendation .advanced-toggle { display: flex; justify-content: space-between; align-items: center; width: 100%; min-height: 3rem; margin-top: .7rem; padding: .4rem 0; border: 0; border-bottom: 1px solid var(--line); background: none; color: var(--text); font: inherit; font-weight: 650; text-align: left; cursor: pointer; }
+  .recommendation .criteria-fields { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .recommendation .criteria-actions .button { width: auto; }
   .local-account { display: block; }
   .local-account > .sub-nav { position: static; display: flex; overflow-x: auto; flex-wrap: nowrap; gap: 1.2rem; margin-bottom: 1.75rem; }
   .local-account > .sub-nav a { width: auto; flex: none; white-space: nowrap; }

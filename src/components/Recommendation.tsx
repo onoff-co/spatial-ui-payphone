@@ -96,8 +96,10 @@ const labelFor: Record<FilterKey, string> = {
 
 export function Recommend({ selection, variants }: { selection: ProductSelection; variants: readonly Variant[] }) {
   const [draft, setDraft] = useState(() => ({ ...readCriteria(new URLSearchParams(location.search)), budget: '' }))
-  const [applied, setApplied] = useState<Criteria | null>(() => location.search ? draft : null)
-  const results = applied ? rankProducts(applied,variants) : []
+  const [applied, setApplied] = useState<Criteria>(draft)
+  const [advancedOpen, setAdvancedOpen] = useState(false)
+  const results = rankProducts(applied,variants)
+  const hasCriteria = encodeCriteria(applied).size > 0
   const reasonMap = Object.fromEntries(results.map(({ product, reasons }) => [product.id, reasons]))
   function apply(criteria: Criteria) {
     setDraft(criteria)
@@ -105,33 +107,35 @@ export function Recommend({ selection, variants }: { selection: ProductSelection
     const params = encodeCriteria(criteria)
     history.replaceState(history.state, '', appPath('/recommend' + (params.size ? '?' + params : '')))
   }
-  const removal = applied
-    ? (Object.keys(defaultCriteria) as FilterKey[])
+  const removal = (Object.keys(defaultCriteria) as FilterKey[])
       .filter((field) => field === 'features' ? applied.features.length > 0 : applied[field] !== defaultCriteria[field])
       .flatMap((field) => {
         const relaxed = field === 'device' ? updateDevice(applied,'all') : { ...applied, [field]: defaultCriteria[field] }
         const matches = rankProducts(relaxed,variants).length
         return matches > 0 ? [{ field, relaxed, matches }] : []
-      }) : []
+      })
   return <section className="container inner-page recommendation">
     <div className="page-intro">
       <div><h1 id="page-title" tabIndex={-1}>내게 맞는 기기 찾기</h1></div>
       <a className="button button-outline" href="/search">전체 상품 검색</a>
     </div>
-    <form className="criteria-form" onSubmit={(event) => { event.preventDefault(); apply(draft) }}>
+    <div className="recommend-layout">
+    <form className={`criteria-form${advancedOpen ? ' show-advanced' : ''}`} onSubmit={(event) => { event.preventDefault(); apply(draft) }}>
       <CriteriaFields criteria={draft} onChange={setDraft} />
+      <button className="advanced-toggle" type="button" aria-expanded={advancedOpen} onClick={() => setAdvancedOpen((open) => !open)}>
+        {advancedOpen ? '상세 조건 접기' : '화면·사양·기능 선택'}
+      </button>
       <div className="criteria-actions">
-        <button type="submit" className="button">선택한 조건으로 추천</button>
+        <button type="submit" className="button">추천 결과 보기</button>
         <button type="button" className="text-link" onClick={() => {
-          setDraft(defaultCriteria); setApplied(null); history.replaceState(history.state, '', appPath('/recommend'))
+          setDraft(defaultCriteria); setApplied(defaultCriteria); setAdvancedOpen(false); history.replaceState(history.state, '', appPath('/recommend'))
         }}>조건 초기화</button>
       </div>
     </form>
     <section className="recommend-results" aria-labelledby="recommend-results-title">
-      <h2 id="recommend-results-title">추천 결과</h2>
-      <p role="status">{applied ? `조건에 맞는 제품 ${results.length}개` : '원하는 조건을 선택하면 근거와 함께 제품을 보여드립니다.'}</p>
-      {applied && results.length > 0 && <ProductGrid list items={results.map(({ product }) => product)} selection={selection} reasons={reasonMap} />}
-      {applied && results.length === 0 && <div className="empty-state">
+      <h2 id="recommend-results-title">{hasCriteria ? '추천 제품' : '전체 제품'} <span role="status">{results.length}개</span></h2>
+      {results.length > 0 && <ProductGrid list items={results.map(({ product }) => product)} selection={selection} reasons={hasCriteria ? reasonMap : undefined} />}
+      {results.length === 0 && <div className="empty-state">
         <p>선택한 조건을 모두 만족하는 제품이 없습니다.</p>
         {removal.length > 0 ? <div className="criteria-actions">
           {removal.slice(0,4).map(({ field, relaxed, matches }) => <button className="button button-outline" type="button" key={field}
@@ -139,6 +143,7 @@ export function Recommend({ selection, variants }: { selection: ProductSelection
         </div> : <p>해상도나 최소 사양, 필수 기능 중 우선순위가 낮은 조건부터 조정해 보세요.</p>}
       </div>}
     </section>
+    </div>
   </section>
 }
 
