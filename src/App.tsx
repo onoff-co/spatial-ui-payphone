@@ -14,6 +14,7 @@ import type { ShowroomControl } from './components/Showroom'
 import { Recommend } from './components/Recommendation'
 import { Collection, HomeCollection } from './components/Collection'
 import { Compare, Detail } from './components/ProductPages'
+import { AuthPage } from './components/AuthPage'
 import { motionEvent, prefersLessMotion } from './motion'
 import { readRoomVisit } from './galleryVisit'
 import type { DeviceHandoff } from './galleryVisit'
@@ -70,6 +71,14 @@ export function App() {
   const [saved, setSaved] = useStored<readonly ProductId[]>('payphone-wishlist-v1', readProductIds)
   const [recent, setRecent] = useStored<readonly string[]>('payphone-search-v1', readList)
   const [featured] = useStored<ProductId>('payphone-featured-v1', readFeatured, identity)
+  const [accountExists, setAccountExists] = useStored('payphone-browser-account-v1', (raw) => raw === 'true')
+  const [signedIn, setSignedIn] = useState(() => {
+    try { return localStorage.getItem('payphone-browser-account-v1') === 'true' && sessionStorage.getItem('payphone-browser-session-v1') === 'true' }
+    catch { return false }
+  })
+  useEffect(() => {
+    try { sessionStorage.setItem('payphone-browser-session-v1', String(signedIn)) } catch { /* Keep the current tab state. */ }
+  }, [signedIn])
   const variants = seedVariants()
   const featuredDevice = featured
   const main = useRef<HTMLElement>(null)
@@ -245,6 +254,10 @@ export function App() {
       case 'recommend': return <Recommend key={path.split('?')[0]} selection={selection} variants={variants} />
       case 'wishlist': return <Wishlist selection={selection} />
       case 'compare': return <Compare selected={selected} onToggle={toggle} />
+      case 'login':
+      case 'register': return <AuthPage key={route.kind} mode={route.kind} accountExists={accountExists} signedIn={signedIn}
+        onRegister={() => { setAccountExists(true); setSignedIn(true) }} onSignIn={() => { if (accountExists) setSignedIn(true) }}
+        onSignOut={() => setSignedIn(false)} onDelete={() => { setAccountExists(false); setSignedIn(false) }} />
       default: return <section className="container inner-page"><h1 id="page-title" tabIndex={-1}>페이지를 찾을 수 없습니다</h1>
         <a className="button button-outline cart-link" href="/">쇼룸으로 돌아가기</a></section>
     }

@@ -66,7 +66,7 @@ export function Header({ route }: { route: Route }) {
             </a>
           ))}
         </nav>
-        <nav className="account-nav" aria-label="검색 및 관심 상품">
+        <nav className="account-nav" aria-label="검색, 관심 상품 및 계정">
           <a
             href="/search"
             className="header-search"
@@ -89,6 +89,8 @@ export function Header({ route }: { route: Route }) {
           <a href="/wishlist" className="wishlist-nav utility-desktop">
             관심 상품
           </a>
+          <a href="/login" className="auth-link utility-desktop" aria-current={route.kind === "login" ? "page" : undefined}>로그인</a>
+          <a href="/register" className="auth-action utility-desktop" aria-current={route.kind === "register" ? "page" : undefined}>회원가입</a>
         </nav>
         <div
           className="mobile-navigation"
@@ -146,6 +148,8 @@ export function Header({ route }: { route: Route }) {
             <a href="/wishlist" onClick={() => setOpen(false)}>
               관심 상품
             </a>
+            <a href="/login" aria-current={route.kind === "login" ? "page" : undefined} onClick={() => setOpen(false)}>로그인</a>
+            <a href="/register" aria-current={route.kind === "register" ? "page" : undefined} onClick={() => setOpen(false)}>회원가입</a>
           </nav>
         </div>
       </div>

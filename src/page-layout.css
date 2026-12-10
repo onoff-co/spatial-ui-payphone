@@ -3,6 +3,24 @@
   width: min(calc(100% - var(--page-inset) - var(--page-inset)), 92rem);
   margin-inline: auto;
 }
+.account-nav a.auth-action {
+  min-height: 2.65rem;
+  padding-inline: .95rem;
+  color: var(--ink);
+  background: var(--paper);
+  border: 1px solid var(--paper);
+}
+.app-shell:has(.showroom-entrance) .account-nav a.auth-action { color: var(--ink); }
+.account-nav a.auth-link[aria-current="page"], .account-nav a.auth-action[aria-current="page"] {
+  text-decoration: underline;
+  text-underline-offset: .25rem;
+}
+.auth-page { max-width: 76rem; }
+.auth-panel { display: grid; gap: .7rem; width: min(100%, 28rem); }
+.auth-panel .button { margin-top: .8rem; }
+.auth-panel p { color: var(--muted); }
+.auth-delete { display: flex; align-items: center; flex-wrap: wrap; gap: .5rem 1rem; }
+.auth-delete p { flex-basis: 100%; }
 
 .inner-page > .page-intro {
   padding-bottom: clamp(1.25rem, 2.5vw, 2rem);
