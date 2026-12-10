@@ -37,7 +37,7 @@ export function preloadProductImage(id: Product['id']) {
 export function productGalleryImages(product: Product) {
   return [
     { src: images[product.id], alt: product.imageAlt, label: '대표 이미지' },
-    { src: detailImages[product.id], alt: `${product.name}의 다른 각도 콘셉트 이미지`, label: '다른 각도' },
+    { src: detailImages[product.id], alt: `${product.name}의 다른 각도 이미지`, label: '다른 각도' },
   ] as const
 }
 

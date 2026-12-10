@@ -37,14 +37,14 @@ export function AuthPage({ mode, accountName, signedIn, onRegister, onSignIn, on
     try {
       const success = register ? await onRegister(name, password) : await onSignIn(name, password)
       if (!success) {
-        setErrors({ ...next, form: register ? '이 브라우저에는 이미 계정이 있습니다.' : '아이디 또는 비밀번호를 확인하세요.' })
+        setErrors({ ...next, form: register ? '이미 등록된 계정이 있습니다. 로그인해 주세요.' : '아이디 또는 비밀번호를 확인하세요.' })
         return
       }
       setPassword('')
       setConfirmation('')
       setNotice(register ? '계정을 만들고 로그인했습니다.' : '로그인했습니다.')
     } catch {
-      setErrors({ ...next, form: '계정 정보를 처리하지 못했습니다. 브라우저 설정을 확인하고 다시 시도하세요.' })
+      setErrors({ ...next, form: '계정 정보를 처리하지 못했습니다. 다시 시도하세요.' })
     } finally {
       setPending(false)
     }
@@ -52,23 +52,20 @@ export function AuthPage({ mode, accountName, signedIn, onRegister, onSignIn, on
 
   return <section className="container inner-page auth-page">
     <div className="page-intro"><div>
-      <h1 id="page-title" tabIndex={-1}>{register ? '회원가입' : '로그인'}</h1>
-      <p>이 브라우저에서만 사용하는 계정입니다. 서버에 전송하거나 다른 기기와 동기화하지 않습니다.</p>
+      <h1 id="page-title" tabIndex={-1}>{signedIn ? '내 계정' : register ? '회원가입' : '로그인'}</h1>
     </div></div>
     <div className="auth-panel">
       {signedIn ? <>
-        <h2>{accountName}님, 로그인 중입니다.</h2>
-        <p>관심 상품과 장바구니는 이 브라우저에 저장됩니다.</p>
+        <p className="account-greeting"><strong>{accountName}</strong>님, 환영합니다.</p>
         <div className="auth-actions"><a className="button" href="/cart">장바구니 보기</a>
           <button className="button button-outline" type="button" onClick={() => { onSignOut(); setNotice('로그아웃했습니다.') }}>로그아웃</button></div>
         {confirmDelete ? <div className="auth-delete">
-          <p>이 브라우저의 계정 정보를 삭제합니다. 장바구니와 관심 상품은 유지됩니다.</p>
+          <p>계정을 삭제하시겠습니까? 장바구니와 관심 상품은 유지됩니다.</p>
           <button className="button button-outline" type="button" onClick={() => { onDelete(); setConfirmDelete(false); setNotice('계정 정보를 삭제했습니다.') }}>계정 삭제</button>
           <button className="text-link" type="button" onClick={() => setConfirmDelete(false)}>취소</button>
         </div> : <button className="text-link" type="button" onClick={() => setConfirmDelete(true)}>계정 삭제</button>}
       </> : register && accountName ? <>
-        <h2>저장된 계정이 있습니다.</h2>
-        <p>이 브라우저에서는 한 계정만 사용할 수 있습니다.</p>
+        <p>이미 등록된 계정이 있습니다. 로그인해 주세요.</p>
         <a className="button" href="/login">로그인하기</a>
       </> : <>
         <form className="auth-form" onSubmit={submit} noValidate>
@@ -96,7 +93,6 @@ export function AuthPage({ mode, accountName, signedIn, onRegister, onSignIn, on
           <button className="button" type="submit" disabled={pending}>{pending ? '처리 중…' : register ? '계정 만들기' : '로그인'}</button>
         </form>
         <p className="auth-switch">{register ? '이미 계정이 있나요?' : '계정이 없나요?'} <a href={register ? '/login' : '/register'}>{register ? '로그인' : '회원가입'}</a></p>
-        <p className="auth-note">다른 서비스에서 사용하는 비밀번호는 입력하지 마세요. 비밀번호 원문은 저장하지 않습니다.</p>
       </>}
       {notice && <p className="inline-status" role="status">{notice}</p>}
     </div>

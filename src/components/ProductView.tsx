@@ -49,7 +49,6 @@ export function ProductView({ product }: { product: Product }) {
         <span>{image.label}</span>
       </button>)}
     </div>
-    <p className="gallery-caption">콘셉트 이미지 · 실제 제품 사진이 아닙니다.</p>
     <div className="flow-actions">
       <button className="text-link" type="button" aria-pressed={show} onClick={()=>setShow(!show)}>3D 모델</button>
       {show && ready && <>
@@ -61,7 +60,7 @@ export function ProductView({ product }: { product: Product }) {
       </>}
       <button className="text-link" type="button" aria-expanded={ports} onClick={()=>setPorts(!ports)}>연결 기능 보기</button>
     </div>
-    {show && <p className="helper">{blocked?'이 환경에서는 대체 이미지를 표시합니다.':ready?'드래그하거나 회전 버튼으로 볼 수 있습니다. 실물 치수나 포트 위치를 나타내지 않는 가상 모델입니다.':'가상 모델 불러오는 중'}</p>}
+    {show && <p className="helper" role="status">{blocked?'3D 보기를 사용할 수 없습니다. 이미지를 확인해 주세요.':ready?'드래그하거나 회전 버튼으로 제품을 살펴보세요.':'3D 모델 불러오는 중'}</p>}
     {ports && <p className="helper">연결·확장 정보 · {product.hardware.features.map((feature)=>featureLabels[feature]).join(' · ') || '정보 없음'}</p>}
   </div>
 }

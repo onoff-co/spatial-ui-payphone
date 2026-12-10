@@ -20,7 +20,6 @@ export function CartPage({ items, onQuantity }: {
   return <section className="container inner-page cart-page">
     <div className="page-intro"><div>
       <h1 id="page-title" tabIndex={-1}>장바구니</h1>
-      <p>담은 제품의 구성과 수량을 확인하세요. 이 브라우저에 저장됩니다.</p>
     </div><a className="button button-outline" href="/search">제품 더 둘러보기</a></div>
     {items.length === 0 ? <div className="empty-state cart-empty">
       <p>장바구니에 담긴 제품이 없습니다.</p>
@@ -52,7 +51,6 @@ export function CartPage({ items, onQuantity }: {
       <aside className="flow-summary cart-summary" aria-labelledby="cart-summary-title">
         <h2 id="cart-summary-title">담은 제품</h2>
         <dl><div><dt>구성</dt><dd>{items.length}종</dd></div><div><dt>총 수량</dt><dd>{count}개</dd></div></dl>
-        <p>제품 상세에서 다른 저장 공간 구성을 확인할 수 있습니다.</p>
         <a className="button button-outline" href="/recommend">다른 제품 찾아보기</a>
       </aside>
     </div>}

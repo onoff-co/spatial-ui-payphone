@@ -287,7 +287,7 @@ export function App() {
     <Header route={route} cartCount={formatQuantity(cartItems)} signedIn={signedIn} />
     <main id="main" tabIndex={-1} ref={main}>{renderPage()}</main>
     <footer className="site-footer">
-      <div className="container footer-inner"><Brand /><p>PAYPHONE · 콘셉트 기기 쇼룸</p>
+      <div className="container footer-inner"><Brand />
         <nav className="sub-nav" aria-label="이용 및 지원">
           <button className="text-link" type="button" aria-pressed={motion==="reduced"} onClick={()=>setMotion((value)=>value==="reduced"?"system":"reduced")}>모션 줄이기</button>
           <a href="/search">제품 검색</a><a href="/compare">제품 비교</a>

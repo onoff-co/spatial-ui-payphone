@@ -188,7 +188,6 @@ input[type="checkbox"], input[type="radio"] { accent-color: var(--accent); width
 .record-list p { margin-block: .4rem .6rem; }
 .site-footer { border-top: 1px solid var(--line-soft); }
 .footer-inner { display: flex; min-height: 5.3rem; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .65rem 1.2rem; padding-block: 1.25rem; }
-.footer-inner p { color: var(--muted); font-size: .82rem; word-break: keep-all; }
 
 @media (max-width: 58rem) {
   .header-inner { gap: .65rem; }

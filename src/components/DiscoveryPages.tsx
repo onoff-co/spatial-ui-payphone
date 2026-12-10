@@ -133,7 +133,7 @@ export function Search({ selection, recent, onSearch }: { selection: ProductSele
 
 export function Wishlist({ selection }: { selection: ProductSelection }) {
   return <section className="container inner-page wishlist-page">
-    <div className="page-intro"><div><h1 id="page-title" tabIndex={-1}>관심 상품</h1><p>이 브라우저에서 저장한 제품입니다.</p></div></div>
+    <div className="page-intro"><div><h1 id="page-title" tabIndex={-1}>관심 상품</h1></div></div>
     {selection.saved.length ? <ProductGrid items={products.filter(({ id }) => selection.saved.includes(id))} selection={selection} list />
       : <div className="empty-state"><p>저장한 제품이 없습니다.</p><a href="/search" className="button button-outline">상품 탐색</a></div>}
   </section>
