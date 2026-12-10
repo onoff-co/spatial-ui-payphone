@@ -1,21 +1,26 @@
 import { useState } from 'react'
-import { categoryLabel, maxComparison, products, specFields } from '../catalog'
-import type { Product, ProductId } from '../catalog'
+import { categoryLabel, maxComparison, maxQuantity, products, specFields } from '../catalog'
+import type { CartItem, Product, ProductId } from '../catalog'
 import { categoryPath, productPath } from '../spatial'
 import { featureLabels } from '../recommend'
 import { ProductView } from './ProductView'
 import { productDetails } from '../productDetails'
 import { ProductImage } from './ProductImage'
 
-export function Detail({ product, selected, saved, onCompare, onSave, onBackToRoom }: {
+export function Detail({ product, selected, saved, cartItems, onCompare, onSave, onAddToCart, onBackToRoom }: {
   product: Product
   selected: readonly ProductId[]
   saved: readonly ProductId[]
+  cartItems: readonly CartItem[]
   onSave: (id: ProductId) => void
   onCompare: (id: ProductId) => void
+  onAddToCart: (id: ProductId, option: string) => void
   onBackToRoom?: () => void
 }) {
   const checked = selected.includes(product.id)
+  const [option, setOption] = useState(product.options[0])
+  const [cartNotice, setCartNotice] = useState('')
+  const quantity = cartItems.find((item) => item.id === product.id && item.option === option)?.quantity ?? 0
   return <section className="container inner-page product-editorial">
     <nav className="product-breadcrumbs" aria-label="제품 경로">
       {onBackToRoom && <button className="text-link" type="button" onClick={onBackToRoom}>쇼룸으로 돌아가기</button>}
@@ -38,6 +43,18 @@ export function Detail({ product, selected, saved, onCompare, onSave, onBackToRo
         <div className="highlight-details">
           <p>지원 기능 · {product.hardware.features.map((feature) => featureLabels[feature]).join(' · ') || '추가 기능 정보 없음'}</p>
           <p>저장 구성 · {product.options.join(' · ')}</p>
+        </div>
+        <div className="detail-cart">
+          <label htmlFor="detail-storage">저장 공간</label>
+          <select id="detail-storage" value={option} onChange={(event) => { setOption(event.target.value); setCartNotice('') }}>
+            {product.options.map((value) => <option key={value} value={value}>{value}</option>)}
+          </select>
+          <button className="button" type="button" disabled={quantity >= maxQuantity} onClick={() => {
+            onAddToCart(product.id, option)
+            setCartNotice(`${product.name} ${option} 구성을 장바구니에 담았습니다.`)
+          }}>장바구니 담기</button>
+          {quantity > 0 && <a className="text-link" href="/cart">장바구니 보기 · {quantity}개</a>}
+          {cartNotice && <p className="inline-status" role="status">{cartNotice}</p>}
         </div>
         <div className="flow-actions">
           <button className="text-link save-toggle" type="button" aria-pressed={saved.includes(product.id)} onClick={() => onSave(product.id)}>관심 상품</button>

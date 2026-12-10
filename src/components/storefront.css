@@ -62,7 +62,7 @@
   .flow-layout .checkout-form { grid-template-columns: repeat(2,minmax(0,1fr)); align-items: start; gap: clamp(1rem,2vw,2.4rem); }
   .flow-layout .checkout-form [role="alert"] { grid-column: 1/-1; }
 }
-@media (max-width: 58rem) {
+@media (max-width: 67rem) {
   .header-inner { grid-template-columns: minmax(0,1fr) auto auto; gap: .5rem; padding-block: .18rem; }
   .header-inner .main-nav, .header-inner .utility-desktop { display: none; }
   .mobile-navigation { display: block; }

@@ -2,8 +2,8 @@ import { useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore } fr
 import { gsap } from 'gsap'
 import { flushSync } from 'react-dom'
 import type { MouseEvent } from 'react'
-import { products, toggleComparison } from './catalog'
-import type { ProductId } from './catalog'
+import { decodeCart, formatQuantity, products, toggleComparison, updateCart } from './catalog'
+import type { CartItem, ProductId } from './catalog'
 import { prioritize, readList, readProductIds } from './discovery'
 import { parseRoute, readComparison } from './spatial'
 import { Brand, Header } from './components/Header'
@@ -15,6 +15,9 @@ import { Recommend } from './components/Recommendation'
 import { Collection, HomeCollection } from './components/Collection'
 import { Compare, Detail } from './components/ProductPages'
 import { AuthPage } from './components/AuthPage'
+import { CartPage } from './components/CartPage'
+import { createBrowserAccount, readBrowserAccount, verifyBrowserAccount } from './browserAccount'
+import type { BrowserAccount } from './browserAccount'
 import { motionEvent, prefersLessMotion } from './motion'
 import { readRoomVisit } from './galleryVisit'
 import type { DeviceHandoff } from './galleryVisit'
@@ -69,15 +72,16 @@ export function App() {
     window.dispatchEvent(new Event(motionEvent))
   },[motion])
   const [saved, setSaved] = useStored<readonly ProductId[]>('payphone-wishlist-v1', readProductIds)
+  const [cartItems, setCartItems] = useStored<readonly CartItem[]>('payphone-cart-v2', decodeCart)
   const [recent, setRecent] = useStored<readonly string[]>('payphone-search-v1', readList)
   const [featured] = useStored<ProductId>('payphone-featured-v1', readFeatured, identity)
-  const [accountExists, setAccountExists] = useStored('payphone-browser-account-v1', (raw) => raw === 'true')
+  const [account, setAccount] = useStored<BrowserAccount | null>('payphone-browser-account-v2', readBrowserAccount)
   const [signedIn, setSignedIn] = useState(() => {
-    try { return localStorage.getItem('payphone-browser-account-v1') === 'true' && sessionStorage.getItem('payphone-browser-session-v1') === 'true' }
+    try { return Boolean(readBrowserAccount(localStorage.getItem('payphone-browser-account-v2'))) && sessionStorage.getItem('payphone-browser-session-v2') === 'true' }
     catch { return false }
   })
   useEffect(() => {
-    try { sessionStorage.setItem('payphone-browser-session-v1', String(signedIn)) } catch { /* Keep the current tab state. */ }
+    try { sessionStorage.setItem('payphone-browser-session-v2', String(signedIn)) } catch { /* Keep the current tab state. */ }
   }, [signedIn])
   const variants = seedVariants()
   const featuredDevice = featured
@@ -199,6 +203,7 @@ export function App() {
 
   const toggle = (id: ProductId) => setSelected((items) => toggleComparison(items, id))
   const save = (id: ProductId) => setSaved((items) => items.includes(id) ? items.filter((value) => value !== id) : [...items, id])
+  const changeCart = (id: ProductId, option: string, delta: number) => setCartItems((items) => updateCart(items, id, option, delta))
   const selection = { selected, saved, onCompare: toggle, onSave: save }
 
   function onNavigate(event: MouseEvent<HTMLElement>) {
@@ -249,15 +254,25 @@ export function App() {
       </>
       case 'catalog': return <Collection key={route.category} category={route.category} selection={selection} variants={variants} />
       case 'product': return <Detail key={route.id} product={products.find((item) => item.id === route.id)!} selected={selected} saved={saved}
+        cartItems={cartItems} onAddToCart={(id, option) => changeCart(id, option, 1)}
         onBackToRoom={detailFromRoom ? () => history.back() : undefined} onCompare={toggle} onSave={save} />
       case 'search': return <Search selection={selection} recent={recent} onSearch={(term) => setRecent((items) => prioritize(items, term))} />
       case 'recommend': return <Recommend key={path.split('?')[0]} selection={selection} variants={variants} />
       case 'wishlist': return <Wishlist selection={selection} />
       case 'compare': return <Compare selected={selected} onToggle={toggle} />
+      case 'cart': return <CartPage items={cartItems} onQuantity={changeCart} />
       case 'login':
-      case 'register': return <AuthPage key={route.kind} mode={route.kind} accountExists={accountExists} signedIn={signedIn}
-        onRegister={() => { setAccountExists(true); setSignedIn(true) }} onSignIn={() => { if (accountExists) setSignedIn(true) }}
-        onSignOut={() => setSignedIn(false)} onDelete={() => { setAccountExists(false); setSignedIn(false) }} />
+      case 'register': return <AuthPage key={route.kind} mode={route.kind} accountName={account?.username ?? null} signedIn={signedIn}
+        onRegister={async (username, password) => {
+          if (account) return false
+          const next = await createBrowserAccount(username, password)
+          setAccount(next); setSignedIn(true); return true
+        }}
+        onSignIn={async (username, password) => {
+          if (!account || !await verifyBrowserAccount(account, username, password)) return false
+          setSignedIn(true); return true
+        }}
+        onSignOut={() => setSignedIn(false)} onDelete={() => { setAccount(null); setSignedIn(false) }} />
       default: return <section className="container inner-page"><h1 id="page-title" tabIndex={-1}>페이지를 찾을 수 없습니다</h1>
         <a className="button button-outline cart-link" href="/">쇼룸으로 돌아가기</a></section>
     }
@@ -269,7 +284,7 @@ export function App() {
       main.current?.focus()
       main.current?.scrollIntoView()
     }}>본문으로 건너뛰기</a>
-    <Header route={route} />
+    <Header route={route} cartCount={formatQuantity(cartItems)} signedIn={signedIn} />
     <main id="main" tabIndex={-1} ref={main}>{renderPage()}</main>
     <footer className="site-footer">
       <div className="container footer-inner"><Brand /><p>PAYPHONE · 콘셉트 기기 쇼룸</p>
