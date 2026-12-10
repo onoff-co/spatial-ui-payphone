@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import type { FormEvent } from 'react'
 import { validUsername } from '../browserAccount'
+import { SocialLoginIcons } from './SocialLoginIcons'
 
 export function AuthPage({ mode, accountName, signedIn, onRegister, onSignIn, onSignOut, onDelete }: {
   mode: 'login' | 'register'
@@ -92,6 +93,7 @@ export function AuthPage({ mode, accountName, signedIn, onRegister, onSignIn, on
           {errors.form && <p className="form-error" role="alert">{errors.form}</p>}
           <button className="button" type="submit" disabled={pending}>{pending ? '처리 중…' : register ? '계정 만들기' : '로그인'}</button>
         </form>
+        <SocialLoginIcons />
         <p className="auth-switch">{register ? '이미 계정이 있나요?' : '계정이 없나요?'} <a href={register ? '/login' : '/register'}>{register ? '로그인' : '회원가입'}</a></p>
       </>}
       {notice && <p className="inline-status" role="status">{notice}</p>}

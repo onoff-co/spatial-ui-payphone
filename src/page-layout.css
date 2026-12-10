@@ -44,6 +44,11 @@
 .auth-field .auth-password input, .auth-field .auth-password input[aria-invalid="true"] { border: 0; background: transparent; outline: 0; }
 .auth-password button { min-width: 4.3rem; padding-inline: .65rem 1rem; border: 0; background: transparent; color: var(--muted); }
 .auth-form > .button { width: 100%; min-height: 3.2rem; margin-top: .3rem; border-radius: 999px; }
+.social-login-icons { border-top: 1px solid var(--line-soft); margin-top: .45rem; padding-top: 1.1rem; text-align: center; }
+.social-login-icons h2 { color: var(--muted); font-size: .86rem; font-weight: 500; }
+.social-login-icons ul { display: flex; justify-content: center; align-items: center; gap: 1rem; list-style: none; margin: .8rem 0 0; padding: 0; }
+.social-login-icons img { display: block; width: 3rem; height: 3rem; object-fit: contain; }
+.social-login-icons + .auth-switch { border-top: 0; padding-top: .45rem; }
 .auth-switch { padding-top: 1rem; border-top: 1px solid var(--line-soft); text-align: center; }
 .auth-switch a { margin-left: .4rem; color: var(--text); font-weight: 700; }
 .auth-actions { display: flex; flex-wrap: wrap; gap: .65rem; }
