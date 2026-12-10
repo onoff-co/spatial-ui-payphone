@@ -6,11 +6,11 @@
 .account-nav a.auth-action {
   min-height: 2.65rem;
   padding-inline: .95rem;
-  color: var(--paper);
-  background: var(--ink);
-  border: 1px solid var(--ink);
+  color: var(--ink);
+  background: var(--paper);
+  border: 1px solid var(--paper);
 }
-.app-shell:has(.showroom-interior) .account-nav a.auth-action { color: var(--ink); background: var(--paper); border-color: var(--paper); }
+.app-shell:has(.showroom-entrance) .account-nav a.auth-action { color: var(--ink); }
 .account-nav a.auth-link[aria-current="page"], .account-nav a.auth-action[aria-current="page"] {
   text-decoration: underline;
   text-underline-offset: .25rem;
