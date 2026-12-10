@@ -17,7 +17,6 @@ const navigation = [
   { href: "/pcs", label: "PC" },
   { href: "/laptops", label: "노트북" },
   { href: "/tablets", label: "태블릿" },
-  { href: "/recommend", label: "맞춤 추천" },
   { href: "/compare", label: "비교" },
 ];
 

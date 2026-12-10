@@ -13,6 +13,7 @@ import { prefersLessMotion } from '../motion'
 import './entrance.css'
 import './wide-showroom.css'
 import './interior-showroom.css'
+import './editorial-home.css'
 
 const indexFor = (id: ProductId) => Math.max(0, products.findIndex((product) => product.id === id))
 
@@ -223,15 +224,14 @@ export function Showroom({ featuredId, home = false, onEnter, ref, purpose, onPu
           <span className="entrance-portals"><i /><i /><i /><i /><i /><i /></span>
           {!home && !ready && <div className="interior-static-product" key={featured.id} data-cutout={Boolean(picture)}>{artwork}</div>}
         </div>
-        {home && <div className="hero-product-layer" key={featured.id} data-cutout={Boolean(picture)}>{artwork}</div>}
       </div>
       <div className="exhibit-copy">
-        <h1 id="page-title" tabIndex={-1} lang={home ? 'en' : undefined}>{home ? <>Beyond the<br />Dimension.</> : '제품 쇼룸'}</h1>
+        <h1 id="page-title" tabIndex={-1}>{home ? <>나에게 맞는<br />기기를 <span>찾다.</span></> : '제품 쇼룸'}</h1>
         {home && <>
-        <p>PC, 노트북, 태블릿을 공간에서 둘러보고 나에게 맞는 기기를 찾아보세요.</p>
+        <p>PC, 노트북, 태블릿을 살펴보고 내 작업에 맞는 구성을 고르세요.</p>
         <div className="exhibit-actions">
-          <a className="button hero-primary" href={'/showroom?model=' + featured.id} aria-disabled={travelling || undefined}>{travelling ? '쇼룸으로 이동 중' : '쇼룸 입장'}</a>
-          <a className="button button-outline" href={purpose ? `/recommend?purpose=${purpose}` : "/recommend"}>맞춤 추천</a>
+          <a className="button hero-primary" href={'/showroom?model=' + featured.id} aria-disabled={travelling || undefined}>{travelling ? '쇼룸으로 이동 중' : '제품 살펴보기'}</a>
+          <a className="button button-outline" href={purpose ? `/recommend?purpose=${purpose}` : "/recommend"}>내게 맞는 기기 찾기</a>
         </div>
         </>}
       </div>
