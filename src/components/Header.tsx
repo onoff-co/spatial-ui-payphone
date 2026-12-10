@@ -1,0 +1,185 @@
+import { useEffect, useRef, useState } from "react";
+import mark from "../assets/mark.svg";
+import type { Route } from "../spatial";
+
+export function Brand() {
+  return (
+    <a href="/" className="brand" aria-label="PAYPHONE 메인">
+      <img src={mark} width="26" height="26" alt="" />
+      <span lang="en">PAYPHONE</span>
+    </a>
+  );
+}
+
+const navigation = [
+  { href: "/showroom", label: "쇼룸" },
+  { href: "/pcs", label: "PC" },
+  { href: "/laptops", label: "노트북" },
+  { href: "/tablets", label: "태블릿" },
+  { href: "/recommend", label: "맞춤 추천" },
+  { href: "/compare", label: "비교" },
+];
+
+function active(route: Route, href: string) {
+  if (href === "/showroom")
+    return route.kind === "showroom" || route.kind === "home";
+  if (route.kind === "catalog")
+    return (
+      { laptop: "/laptops", tablet: "/tablets", desktop: "/pcs" }[
+        route.category
+      ] === href
+    );
+  return href === "/" + route.kind;
+}
+
+export function Header({ count, route }: { count: number; route: Route }) {
+  const [open, setOpen] = useState(false);
+  const button = useRef<HTMLButtonElement>(null);
+  const mobile = useRef<HTMLDivElement>(null);
+  const identifier =
+    route.kind === "catalog" ? route.kind + route.category : route.kind;
+  useEffect(() => setOpen(false), [identifier]);
+  useEffect(() => {
+    if (!open) return;
+    function outside(event: PointerEvent) {
+      if (
+        event.target instanceof Node &&
+        !mobile.current?.contains(event.target)
+      )
+        setOpen(false);
+    }
+    window.addEventListener("pointerdown", outside);
+    return () => window.removeEventListener("pointerdown", outside);
+  }, [open]);
+  return (
+    <header className="site-header">
+      <div className="container header-inner">
+        <Brand />
+        <nav className="main-nav" aria-label="주 메뉴">
+          {navigation.map(({ href, label }) => (
+            <a
+              key={href}
+              href={href}
+              aria-current={active(route, href) ? "page" : undefined}
+            >
+              {label}
+            </a>
+          ))}
+        </nav>
+        <nav className="account-nav" aria-label="검색, 장바구니 및 계정">
+          <a
+            href="/search"
+            className="header-search"
+            aria-current={route.kind === "search" ? "page" : undefined}
+          >
+            <svg
+              aria-hidden="true"
+              width="19"
+              height="19"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.55"
+            >
+              <circle cx="10.6" cy="10.6" r="5.9" />
+              <path d="m15 15 5 5" />
+            </svg>
+            <span>검색</span>
+          </a>
+          <a href="/wishlist" className="wishlist-nav utility-desktop">
+            관심 상품
+          </a>
+          <a
+            href="/account"
+            className="utility-desktop"
+            aria-current={route.kind === "account" ? "page" : undefined}
+          >
+            마이페이지
+          </a>
+          <a
+            href="/cart"
+            className="bag"
+            aria-current={route.kind === "cart" ? "page" : undefined}
+          >
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 24 24"
+              width="18"
+              height="18"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.45"
+            >
+              <path d="M5 8h14l1 13H4L5 8Z" />
+              <path d="M9 9V6a3 3 0 1 1 6 0v3" />
+            </svg>
+            <span className="bag-label">장바구니</span>
+            <span className="bag-count">{count}</span>
+            <span className="visually-hidden">개</span>
+          </a>
+        </nav>
+        <div
+          className="mobile-navigation"
+          ref={mobile}
+          onKeyDown={(event) => {
+            if (event.key === "Escape" && open) {
+              setOpen(false);
+              button.current?.focus();
+            }
+          }}
+        >
+          <button
+            className="menu-trigger"
+            type="button"
+            ref={button}
+            aria-expanded={open}
+            aria-controls="mobile-links"
+            onClick={() => setOpen(!open)}
+          >
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 20 20"
+              width="18"
+              height="18"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.35"
+            >
+              {open ? (
+                <path d="m4 4 12 12M16 4 4 16" />
+              ) : (
+                <path d="M2 6h16M2 13h16" />
+              )}
+            </svg>
+            <span className="visually-hidden">
+              {open ? "메뉴 닫기" : "메뉴 열기"}
+            </span>
+          </button>
+          <nav
+            id="mobile-links"
+            className="mobile-links"
+            hidden={!open}
+            aria-label="모바일 메뉴"
+          >
+            {navigation.map(({ href, label }) => (
+              <a
+                href={href}
+                key={href}
+                aria-current={active(route, href) ? "page" : undefined}
+                onClick={() => setOpen(false)}
+              >
+                {label}
+              </a>
+            ))}
+            <a href="/wishlist" onClick={() => setOpen(false)}>
+              관심 상품
+            </a>
+            <a href="/account" onClick={() => setOpen(false)}>
+              마이페이지
+            </a>
+          </nav>
+        </div>
+      </div>
+    </header>
+  );
+}
