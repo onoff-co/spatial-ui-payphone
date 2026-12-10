@@ -38,6 +38,34 @@
 .shop-results .product-actions { justify-content: start; gap: 0 1.25rem; }
 .shop-results .compare-link { align-self: center; }
 
+.collection-page { padding-top: clamp(2.2rem, 4.4vw, 4.5rem); }
+.collection-page > .page-intro { align-items: end; margin-bottom: clamp(1.6rem, 3vw, 2.8rem); padding-bottom: 0; border-bottom: 0; }
+.collection-page > .page-intro h1 { max-width: none; font-size: clamp(4rem, 8.4vw, 8rem); line-height: .95; letter-spacing: -.085em; }
+.collection-page > .page-intro p { margin-top: 1.35rem; }
+.collection-filter-panel { border-block: 1px solid var(--line); }
+.collection-filter-panel > summary {
+  display: flex; align-items: center; gap: 1rem; min-height: 3.6rem;
+  list-style: none; cursor: pointer; font-size: .93rem; font-weight: 700;
+}
+.collection-filter-panel > summary::-webkit-details-marker { display: none; }
+.collection-filter-panel > summary span { color: var(--muted); font-size: .8rem; font-weight: 400; }
+.collection-filter-panel > summary::after { content: '+'; margin-left: auto; font-size: 1.4rem; font-weight: 400; }
+.collection-filter-panel[open] > summary::after { content: '−'; }
+.collection-filter-panel .collection-toolbar { border-top: 1px solid var(--line-soft); padding-block: 1rem; }
+.collection-filter-panel .catalog-advanced { margin-bottom: 1rem; }
+.collection-page .shop-shelf { gap: 0; }
+.collection-page .catalog-controls {
+  gap: .75rem 1.5rem; min-height: 4.3rem; margin: 0; padding-block: .65rem;
+  border-bottom: 0;
+}
+.collection-page .catalog-controls .result-count { margin-right: auto; color: var(--text); font-size: .9rem; }
+.collection-page .catalog-controls .compare-link { min-height: 2.65rem; margin-left: 0; }
+.collection-page .catalog-grid:not(.catalog-list) { gap: clamp(1rem, 2.2vw, 2.5rem); }
+.collection-page .catalog-grid:not(.catalog-list) .product-art[data-product] { aspect-ratio: 16 / 10; }
+.collection-page .product-body { border-bottom: 0; padding-top: 1.2rem; }
+.collection-page .product-body h2 { font: 650 clamp(1.8rem, 3vw, 3.2rem)/1.08 "Pretendard", "Noto Sans KR", "Malgun Gothic", system-ui, sans-serif; letter-spacing: -.065em; }
+.collection-more { display: flex; flex-wrap: wrap; gap: .4rem 2rem; margin-top: clamp(2rem, 4vw, 4rem); padding-top: 1rem; border-top: 1px solid var(--line); }
+
 :is(.flow-layout,.account-layout) > * { min-width: 0; }
 .flow-layout { grid-template-columns: minmax(0,1fr) clamp(19rem,27vw,31rem); gap: clamp(1.45rem,4.5vw,6rem); }
 .flow-layout .flow-summary { position: sticky; top: 1rem; }
@@ -96,6 +124,10 @@
   .shop-results .catalog-grid:not(.catalog-list) .product-art[data-product] { aspect-ratio: 4 / 3; }
   .flow-layout .checkout-form .flow-actions :is(input,select) { max-width: 100%; }
   .table-scroll table { width: max-content; min-width: 100%; }
+  .collection-page > .page-intro h1 { font-size: clamp(3.3rem, 12vw, 5rem); }
+  .collection-page .catalog-controls { gap: .2rem .75rem; }
+  .collection-page .catalog-controls .compare-link { padding-inline: .7rem; }
+  .collection-page .catalog-grid:not(.catalog-list) .product-art[data-product] { aspect-ratio: 4 / 3; }
 }
 
 

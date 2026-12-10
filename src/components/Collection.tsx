@@ -71,15 +71,16 @@ export function Collection({ category, selection, variants }: { category: Device
     else if (param) next.delete(param)
     setParams(next)
   }
-  return <section className="container inner-page">
+  return <section className="container inner-page collection-page">
     <div className="page-intro">
-      <div><h1 id="page-title" tabIndex={-1}>{categoryLabel(category)}</h1><p>{intro[category]}</p></div>
+      <div><h1 id="page-title" tabIndex={-1}>{category === 'desktop' ? 'PC' : categoryLabel(category)}</h1><p>{intro[category]}</p></div>
       <nav className="gallery-nav" aria-label="제품 카테고리">
         {devices.map(({ id, label }) => <a key={id} href={categoryPath(id as Device)} aria-current={category === id ? 'page' : undefined}>{label}</a>)}
       </nav>
     </div>
     <div className="shop-shelf">
-      <aside className="shop-filters" aria-label="제품 필터">
+      <details className="shop-filters collection-filter-panel">
+    <summary>검색 및 필터{(tags.length > 0 || filters.get('sort')) && <span>조건 적용 중</span>}</summary>
     <div className="collection-toolbar filter-row">
       <div className="toolbar-field"><label htmlFor="catalog-query">모델·사양 검색</label><input id="catalog-query" className="catalog-keyword"
          type="search" value={term} onChange={(event) => apply('q', event.target.value)} /></div>
@@ -104,20 +105,20 @@ export function Collection({ category, selection, variants }: { category: Device
         setParams(params)
       }} />
     </details>
-      </aside>
+      </details>
       <div className="shop-results">
     {tags.length > 0 && <ul className="catalog-tags" aria-label="적용한 조건">{tags.map((tag) => <li key={String(tag)}>{tag}</li>)}</ul>}
     <div className="catalog-controls">
-      <span role="status" className="result-count">제품 {items.length}개</span>
+      <span role="status" className="result-count">{items.length}개 제품</span>
       <div className="gallery-nav" role="group" aria-label="제품 보기 방식">
         <button type="button" aria-pressed={!list} onClick={() => apply('view', '')}>갤러리</button>
         <button type="button" aria-pressed={list} onClick={() => apply('view', 'list')}>목록</button>
       </div>
-      <a className="text-link" href={`/recommend?device=${category}`}>맞춤 추천</a>
-      <a className="text-link" href={`/showroom?device=${category}`}>공간에서 보기</a>
       <a className="button button-outline compare-link" href="/compare">제품 비교 <span>{selection.selected.length}/{maxComparison}</span></a>
     </div>
     <ProductGrid items={items} selection={selection} list={list} />
+    <div className="collection-more"><a className="text-link" href={`/recommend?device=${category}`}>조건으로 제품 찾기</a>
+      <a className="text-link" href={`/showroom?device=${category}`}>쇼룸에서 보기</a></div>
       </div>
     </div>
   </section>

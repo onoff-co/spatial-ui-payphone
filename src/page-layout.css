@@ -88,6 +88,11 @@
 .inner-page > .page-intro h1 { max-width: 16ch; }
 .inner-page > .page-intro p { max-width: 58ch; }
 .inner-page > .page-intro .gallery-nav { flex-wrap: wrap; justify-content: flex-end; }
+.inner-page.collection-page > .page-intro {
+  padding-bottom: 0;
+  margin-bottom: clamp(1.2rem, 2vw, 2rem);
+  border-bottom: 0;
+}
 
 /* Search has a prominent input, then a compact filtering line and readable results. */
 .search-page > .search-form { max-width: 54rem; }
